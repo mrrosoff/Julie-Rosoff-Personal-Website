@@ -33,10 +33,21 @@ test("never scrolls sideways", async ({ page }) => {
     ).toBeLessThanOrEqual(0);
 });
 
-test("is accessible", async ({ page }) => {
-    await page.goto("/");
+for (const path of ["/", "/grief-therapy"]) {
+    test(`is accessible at ${path}`, async ({ page }) => {
+        await page.goto(path);
 
-    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+        expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    });
+}
+
+test("goes from a specialty to its page and back to the fees", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: "Teens and young adults" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Teens and young adults");
+
+    await page.getByRole("navigation").getByRole("link", { name: "Fees" }).click();
+    await expect(page).toHaveURL("/#fees");
 });
 
 test("keeps the photo behind the whole page", async ({ page }) => {

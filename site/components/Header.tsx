@@ -11,7 +11,7 @@ const Header = () => (
     <header className="header">
         <nav aria-label="Main">
             {LINKS.map(({ text, id }) => (
-                <a key={id} href={`#${id}`}>
+                <a key={id} href={id === "home" ? "/" : `/#${id}`}>
                     {text}
                 </a>
             ))}

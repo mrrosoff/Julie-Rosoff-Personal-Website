@@ -14,6 +14,7 @@ import {
     SPECIALTIES,
     formatPrice
 } from "./content";
+import { TOPICS } from "./topics";
 
 const list = (items: string[]) => items.map((item) => `- ${item}`).join("\n");
 
@@ -32,6 +33,8 @@ ${list(SPECIALTIES)}
 ## Approach
 
 ${APPROACH}
+
+${TOPICS.map(({ path, heading, paragraphs }) => `## [${heading}](${SITE_URL}${path})\n\n${paragraphs.join("\n\n")}`).join("\n\n")}
 
 ## Fees
 

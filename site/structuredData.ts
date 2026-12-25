@@ -10,6 +10,7 @@ import {
     SITE_URL,
     SPECIALTIES
 } from "./content";
+import type { Topic } from "./topics";
 
 const PERSON = `${SITE_URL}/#person`;
 const BUSINESS = `${SITE_URL}/#practice`;
@@ -24,7 +25,7 @@ const ADDRESS = {
 };
 
 /** The schema.org graph search engines and AI assistants read to identify Julie and the practice. */
-export function structuredData() {
+export function structuredData(topic?: Topic) {
     return {
         "@context": "https://schema.org",
         "@graph": [
@@ -96,16 +97,44 @@ export function structuredData() {
                     itemOffered: { "@type": "Service", name, description: detail }
                 }))
             },
-            {
-                "@type": "FAQPage",
-                "@id": `${SITE_URL}/#faq`,
-                isPartOf: { "@id": WEBSITE },
-                mainEntity: QUESTIONS.map(({ question, answer }) => ({
-                    "@type": "Question",
-                    name: question,
-                    acceptedAnswer: { "@type": "Answer", text: answer }
-                }))
-            }
+            ...(topic ? topicPage(topic) : [questionsPage()])
         ]
     };
+}
+
+function questionsPage() {
+    return {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/#faq`,
+        isPartOf: { "@id": WEBSITE },
+        mainEntity: QUESTIONS.map(({ question, answer }) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer }
+        }))
+    };
+}
+
+function topicPage({ path, title, heading, description }: Topic) {
+    const url = `${SITE_URL}${path}`;
+    return [
+        {
+            "@type": "WebPage",
+            "@id": `${url}#page`,
+            url,
+            name: title,
+            description,
+            inLanguage: "en-US",
+            isPartOf: { "@id": WEBSITE },
+            about: { "@type": "Thing", name: heading },
+            author: { "@id": PERSON }
+        },
+        {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+                { "@type": "ListItem", position: 1, name: PRACTICE.name, item: `${SITE_URL}/` },
+                { "@type": "ListItem", position: 2, name: heading, item: url }
+            ]
+        }
+    ];
 }

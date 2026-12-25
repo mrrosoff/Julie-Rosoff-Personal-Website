@@ -119,6 +119,10 @@ export const AFFILIATIONS = [
 
 export const QUESTIONS = [
     {
+        question: "Who does Dr. Rosoff work with?",
+        answer: "Dr. Rosoff sees preteens, teens, and adults for individual therapy, and specializes in adolescents and young adults."
+    },
+    {
         question: "Does Dr. Rosoff offer telehealth?",
         answer: "Yes. Sessions are provided by telehealth. Dr. Rosoff is based in San Diego and licensed by the California Board of Psychology."
     },
