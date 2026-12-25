@@ -18,11 +18,13 @@ const Contact = () => (
                 <Icon name="email" />
                 {PRACTICE.email}
             </a>
-            <a href={PRACTICE.psychologyToday} target="_blank" rel="me noopener">
+        </div>
+        <div className="actions">
+            <a className="button" href={PRACTICE.psychologyToday} target="_blank" rel="me noopener">
                 <Icon name="psychologyToday" />
                 Psychology Today
             </a>
-            <a href={PRACTICE.linkedIn} target="_blank" rel="me noopener">
+            <a className="button" href={PRACTICE.linkedIn} target="_blank" rel="me noopener">
                 <Icon name="linkedIn" />
                 LinkedIn
             </a>
