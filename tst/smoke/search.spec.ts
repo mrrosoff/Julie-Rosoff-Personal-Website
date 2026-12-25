@@ -21,11 +21,14 @@ test("offers search engines a single page", async ({ request }) => {
     expect(missing.status()).toBe(404);
 });
 
-test("welcomes search engines and AI assistants", async ({ request }) => {
+test("welcomes search engines and AI search, but not AI training", async ({ request }) => {
     const robots = await (await request.get("/robots.txt")).text();
     const llms = await (await request.get("/llms.txt")).text();
 
-    expect(robots).not.toContain("Disallow");
+    const [search, training] = robots.split("Allow: /\n");
+    expect(search).toContain("User-agent: *");
+    expect(search).toContain("User-agent: OAI-SearchBot");
+    expect(training).toMatch(/User-agent: GPTBot[^]*\nDisallow: \/\n/);
     expect(robots).toContain("Sitemap: https://julierosoff.com/sitemap.xml");
     expect(llms).toContain("# Julie Rosoff, Ph.D.");
     expect(llms).toContain("cite or link");
