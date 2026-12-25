@@ -1,13 +1,14 @@
-@import "@fontsource-variable/figtree/wght.css";
-@import "@fontsource-variable/literata/wght.css";
+@import url("@fontsource-variable/figtree/wght.css");
+@import url("@fontsource-variable/literata/wght.css");
 
 :root {
     color-scheme: dark;
+
     --shade: 11 31 28;
     --soft: #cbd8d6;
     --line: rgb(255 255 255 / 22%);
     --blazer: #bfd2f3;
-    --heading: "Literata Variable", Georgia, serif;
+    --heading: "Literata Variable", georgia, serif;
     --gutter: clamp(20px, 6vw, 112px);
 }
 
@@ -18,7 +19,7 @@
 html {
     background: rgb(var(--shade));
     scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
@@ -133,6 +134,9 @@ a {
 }
 
 .header a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     padding: 8px clamp(8px, 1.1vw, 16px);
     border-radius: 8px;
     color: #fff;
@@ -170,6 +174,10 @@ a {
 
 .section {
     padding: clamp(56px, 11vh, 120px) 0;
+}
+
+#contact {
+    min-height: 100svh;
 }
 
 .section > :last-child {
@@ -285,37 +293,62 @@ a {
     padding: 8px 0;
 }
 
-@media (max-width: 1280px) {
+@media (width <= 1280px) {
     .specialties,
     .insurance {
         columns: 1;
     }
 }
 
-/* Phones and upright tablets have no room beside her, so the text starts below her and scrolls over. */
-@media (max-width: 1000px), (max-aspect-ratio: 1/1) {
+/* Below this width the menu would touch the text beside it, so it becomes a bar across the top. */
+@media (width <= 1180px), (aspect-ratio <= 1/1) {
+    html {
+        scroll-padding-top: 24px;
+    }
+
+    .header {
+        inset: 0 0 auto;
+    }
+
+    .header nav {
+        justify-content: space-between;
+        padding: 2px calc(var(--gutter) - 12px);
+        border-radius: 0;
+        background: rgb(var(--shade) / 88%);
+    }
+
+    .header a {
+        padding: 8px 12px;
+    }
+}
+
+/* A phone on its side is too short to give up space to a fixed menu. */
+@media (height <= 500px) {
+    .header {
+        position: absolute;
+    }
+
+    .hero {
+        padding: 72px 0 32px;
+    }
+}
+
+/* Upright screens have no room beside her, so the text starts below her face and scrolls over. */
+@media (aspect-ratio <= 1/1) {
+    h1 {
+        font-size: clamp(1.9rem, 9.2vw, 4rem);
+    }
+
     .backdrop img {
         object-position: 50% 0;
     }
 
     .backdrop::after {
-        background: linear-gradient(transparent 35%, rgb(var(--shade) / 88%) 68%);
-    }
-
-    .header {
-        position: absolute;
-        top: 12px;
-        right: 12px;
-        left: 12px;
-    }
-
-    .header nav {
-        justify-content: space-between;
-    }
-
-    .header a {
-        padding: 8px clamp(4px, 1.6vw, 16px);
-        font-size: clamp(0.8rem, 3.6vw, 1rem);
+        background: linear-gradient(
+            transparent 36%,
+            rgb(var(--shade) / 78%) 56%,
+            rgb(var(--shade) / 90%) 72%
+        );
     }
 
     .hero,
@@ -327,6 +360,7 @@ a {
     }
 
     .hero {
+        padding-top: 52lvh;
         padding-bottom: 40px;
     }
 
@@ -337,11 +371,35 @@ a {
     #about {
         background: linear-gradient(transparent, rgb(var(--shade) / 82%) 120px);
     }
+
+    #contact {
+        min-height: 0;
+    }
 }
 
-@media (max-width: 520px) {
+@media (width <= 520px) {
+    .header a {
+        padding: 8px 4px;
+        font-size: 0.9rem;
+    }
+
+    .header nav {
+        padding: 2px calc(var(--gutter) - 4px);
+    }
+
+    .fees dd {
+        font-size: 1.15rem;
+    }
+
     .button {
         flex: 1 1 100%;
+    }
+}
+
+/* Six links do not fit the smallest phones, and scrolling up already leads home. */
+@media (width <= 400px) {
+    .header a[href="#home"] {
+        display: none;
     }
 }
 
