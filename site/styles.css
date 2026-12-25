@@ -283,9 +283,12 @@ h2 + h3 {
 .button svg,
 .links svg {
     flex: none;
+    color: var(--blazer);
+}
+
+.button svg {
     width: 20px;
     height: 20px;
-    color: var(--blazer);
 }
 
 .specialties,
@@ -392,6 +395,12 @@ dl + p {
     font-weight: 500;
     text-decoration: none;
     transition: color 0.2s ease;
+}
+
+/* As wide as the logos, so the text in every list lines up. */
+.links svg {
+    width: 32px;
+    height: 24px;
 }
 
 .links a:hover {
