@@ -43,7 +43,7 @@ Payment: ${PAYMENT}. A reduced fee is available on request if cost is a concern.
 
 ## Insurance Accepted
 
-${list(INSURANCE)}
+${list(INSURANCE.map(({ name }) => name))}
 
 ## Credentials
 

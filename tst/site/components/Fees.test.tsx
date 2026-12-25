@@ -16,7 +16,9 @@ describe("Fees", () => {
     it("should list every insurance plan", () => {
         render(<Fees />);
 
-        expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual(INSURANCE);
+        expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual(
+            INSURANCE.map(({ name }) => name)
+        );
     });
 
     it("should help people who can't pay in full or are out of network", () => {

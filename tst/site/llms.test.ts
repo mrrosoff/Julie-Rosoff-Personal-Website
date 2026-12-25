@@ -10,7 +10,7 @@ describe("llmsText", () => {
         expect(text).toContain("- Individual session (50 minutes): $200");
         expect(text).toContain("License PSY15894");
         expect(text).toContain("tel:+18583304149");
-        for (const item of [...SPECIALTIES, ...INSURANCE]) {
+        for (const item of [...SPECIALTIES, ...INSURANCE.map(({ name }) => name)]) {
             expect(text).toContain(`- ${item}`);
         }
     });

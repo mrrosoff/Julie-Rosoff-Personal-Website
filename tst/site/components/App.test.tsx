@@ -10,7 +10,7 @@ describe("App", () => {
         expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
         expect(
             screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent)
-        ).toEqual(["About", "Specialties", "Fees and insurance", "Training", "Contact me"]);
+        ).toEqual(["About", "Specialties", "Fees and Insurance", "Training", "Contact Me"]);
     });
 
     it("should have a section for every link in the menu", () => {
