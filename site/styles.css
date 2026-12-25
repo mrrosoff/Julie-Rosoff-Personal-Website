@@ -138,8 +138,8 @@ main:focus {
 
 .header {
     position: fixed;
-    top: 20px;
-    right: 24px;
+    top: 24px;
+    right: var(--gutter);
     z-index: 2;
 }
 
@@ -437,7 +437,7 @@ p + h3 {
 
 /* Below this width the menu would touch the text beside it, so it moves to the middle of the top.
    In em, so it also does for people whose browser text is enlarged. */
-@media (width <= 74em), (aspect-ratio <= 1/1) {
+@media (width <= 78em), (aspect-ratio <= 1/1) {
     .header {
         inset: 0 0 auto;
         padding: 8px 8px 20px;
