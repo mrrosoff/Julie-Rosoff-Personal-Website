@@ -107,6 +107,12 @@ test("continues into the section when the menu is used from a keyboard", async (
     ).toBeFocused();
 });
 
+test("scrolls down from the arrow on the opening screen", async ({ page }) => {
+    await page.getByRole("link", { name: "Scroll down" }).click();
+
+    await expect(page.getByRole("heading", { level: 2, name: "About" })).toBeInViewport();
+});
+
 test("moves the highlight while scrolling", async ({ page }) => {
     test.skip(!hasMenu(page), "Phones have no menu");
     await page.locator("#fees").evaluate((section) => {
