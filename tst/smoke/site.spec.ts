@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { findFace, overlaps } from "./helpers/layout";
+import { findFace, hasMenu, overlaps } from "./helpers/layout";
 
 test.beforeEach(async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -20,6 +20,7 @@ test("opens on Julie, with her face clear of the text", async ({ page }) => {
 test("lands on every section from the menu, with its heading in the same place", async ({
     page
 }) => {
+    test.skip(!hasMenu(page), "Phones have no menu");
     const menu = page.getByRole("navigation");
     const landings: number[] = [];
 
@@ -40,7 +41,10 @@ test("lands on every section from the menu, with its heading in the same place",
 });
 
 test("keeps Julie's photo behind the page to the end", async ({ page }) => {
-    await page.getByRole("link", { name: "LinkedIn" }).scrollIntoViewIfNeeded();
+    await page
+        .getByRole("contentinfo")
+        .getByRole("link", { name: "LinkedIn" })
+        .scrollIntoViewIfNeeded();
 
     await expect(page.getByRole("img", { name: /Julie Rosoff/ })).toBeInViewport({ ratio: 0.9 });
 });
@@ -67,10 +71,44 @@ test("fits everything on the screen", async ({ page }) => {
     expect(cutOff).toEqual([]);
 });
 
-test("marks the section being read in the menu", async ({ page }) => {
-    await page.getByRole("heading", { name: "Training", exact: true }).evaluate((heading) => {
-        heading.scrollIntoView();
+test("fades to a section from the menu and highlights it", async ({ page }) => {
+    test.skip(!hasMenu(page), "Phones have no menu");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    const training = page.getByRole("navigation").getByRole("link", { name: "Training" });
+
+    await training.click();
+
+    await expect(page).toHaveURL("/#training");
+    await expect(training).toHaveAttribute("aria-current", "true");
+    await expect(page.getByRole("heading", { level: 2, name: "Training" })).toBeInViewport();
+});
+
+test("continues into the section when the menu is used from a keyboard", async ({
+    page,
+    browserName
+}) => {
+    test.skip(!hasMenu(page), "Phones have no menu");
+    test.skip(browserName === "webkit", "Safari only tabs to links when its settings say so");
+    await page.getByRole("navigation").getByRole("link", { name: "Contact" }).focus();
+
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL("/#contact");
+    await page.keyboard.press("Tab");
+
+    await expect(
+        page.getByRole("contentinfo").getByRole("link", { name: "Call 858-330-4149" })
+    ).toBeFocused();
+});
+
+test("moves the highlight while scrolling", async ({ page }) => {
+    test.skip(!hasMenu(page), "Phones have no menu");
+    await page.locator("#fees").evaluate((section) => {
+        section.scrollIntoView();
     });
 
-    await expect(page.locator("nav [aria-current]")).toHaveText("Training");
+    await expect(page.locator("nav [aria-current]")).toHaveText("Fees");
+});
+
+test("leaves the menu out on phones", async ({ page }) => {
+    await expect(page.getByRole("navigation")).toBeVisible({ visible: hasMenu(page) });
 });

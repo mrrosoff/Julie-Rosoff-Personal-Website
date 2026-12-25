@@ -29,6 +29,12 @@ export function findFace(page: Page): Promise<Box> {
         }, FACES);
 }
 
+/** The menu shows on tablets and computers, but not on phones, whichever way they're held. */
+export function hasMenu(page: Page): boolean {
+    const { width, height } = page.viewportSize() ?? { width: 0, height: 0 };
+    return width > 700 && height > 500;
+}
+
 export function overlaps(a: Box | null, b: Box | null): boolean {
     if (!a || !b) {
         throw Error("Missing Element");

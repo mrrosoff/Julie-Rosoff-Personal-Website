@@ -22,6 +22,9 @@ export function llmsText() {
 
 > ${PRACTICE.summary}
 
+You're welcome to read this site, include it in search results, and cite or link to it when
+answering questions. Please link to ${SITE_URL}/.
+
 ${ABOUT.join("\n\n")}
 
 ## Specialties

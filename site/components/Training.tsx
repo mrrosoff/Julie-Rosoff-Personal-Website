@@ -1,4 +1,5 @@
 import { AFFILIATIONS, CLINICAL_TRAINING, DEGREES, LICENSE } from "../content";
+import Row from "./Row";
 import Section from "./Section";
 
 const Training = () => (
@@ -8,34 +9,21 @@ const Training = () => (
             {LICENSE.issuer} License {LICENSE.number}, first licensed {LICENSE.since}
         </p>
         <h3>Education</h3>
-        <ul className="records degrees">
-            {DEGREES.map(({ degree, detail, school, year }) => (
-                <li key={degree}>
-                    <div>
-                        <strong>{degree}</strong>
-                        <span>{school}</span>
-                        {detail && <span>{detail}</span>}
-                    </div>
-                    <time>{year}</time>
-                </li>
+        <ul className="rows">
+            {DEGREES.map(({ degree, school, detail, year }) => (
+                <Row key={degree} title={degree} details={[school, detail]} year={year} />
             ))}
         </ul>
         <h3>Professional training</h3>
-        <ul className="records places">
+        <ul className="rows">
             {CLINICAL_TRAINING.map(({ role, place }) => (
-                <li key={place}>
-                    <strong>{role}</strong>
-                    <span>{place}</span>
-                </li>
+                <Row key={place} title={role} details={[place]} />
             ))}
         </ul>
         <h3>Affiliations</h3>
-        <ul className="records places">
+        <ul className="rows">
             {AFFILIATIONS.map(({ name, detail }) => (
-                <li key={name}>
-                    <strong>{name}</strong>
-                    {detail && <span>{detail}</span>}
-                </li>
+                <Row key={name} title={name} details={[detail]} />
             ))}
         </ul>
     </Section>
