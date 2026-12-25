@@ -1,0 +1,366 @@
+@import "@fontsource-variable/figtree/wght.css";
+@import "@fontsource-variable/literata/wght.css";
+
+:root {
+    color-scheme: dark;
+    --shade: 11 31 28;
+    --soft: #cbd8d6;
+    --line: rgb(255 255 255 / 22%);
+    --blazer: #bfd2f3;
+    --heading: "Literata Variable", Georgia, serif;
+    --gutter: clamp(20px, 6vw, 112px);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: rgb(var(--shade));
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    color: #fff;
+    font:
+        400 1.125rem/1.7 "Figtree Variable",
+        system-ui,
+        sans-serif;
+}
+
+h1,
+h2 {
+    margin: 0;
+    font-family: var(--heading);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(2.2rem, 4.7vw, 4.6rem);
+}
+
+h2 {
+    margin-bottom: 1.75rem;
+    font-size: clamp(2.1rem, 3.6vw, 3.4rem);
+}
+
+h3 {
+    margin: 2.5rem 0 0.75rem;
+    color: var(--blazer);
+    font-size: 1.125rem;
+    font-weight: 650;
+}
+
+p {
+    margin: 0 0 1.25rem;
+    text-wrap: pretty;
+}
+
+ul,
+dl {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    color: var(--blazer);
+}
+
+:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+.skip {
+    position: fixed;
+    left: -999px;
+    z-index: 3;
+    padding: 12px 20px;
+    background: rgb(var(--shade));
+}
+
+.skip:focus {
+    left: 0;
+}
+
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    height: 100lvh;
+}
+
+.backdrop img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 55% 20%;
+}
+
+.backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgb(var(--shade) / 94%),
+        rgb(var(--shade) / 86%) 38%,
+        rgb(var(--shade) / 45%) 55%,
+        transparent 70%
+    );
+}
+
+.header {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 2;
+}
+
+.header nav {
+    display: flex;
+    padding: 4px;
+    border-radius: 12px;
+    background: rgb(var(--shade) / 72%);
+    backdrop-filter: blur(14px);
+}
+
+.header a {
+    padding: 8px clamp(8px, 1.1vw, 16px);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 550;
+    text-decoration: none;
+    transition: background 0.15s ease;
+}
+
+.header a:hover {
+    background: rgb(255 255 255 / 16%);
+}
+
+.hero,
+.section {
+    width: min(46vw, 680px);
+    margin-left: var(--gutter);
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100svh;
+    padding: 96px 0 clamp(48px, 12vh, 128px);
+}
+
+.hero-tagline {
+    margin: 0.75rem 0 1.25rem;
+    color: var(--blazer);
+    font-family: var(--heading);
+    font-size: clamp(1.3rem, 2vw, 1.8rem);
+    line-height: 1.35;
+}
+
+.section {
+    padding: clamp(56px, 11vh, 120px) 0;
+}
+
+.section > :last-child {
+    margin-bottom: 0;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 1.25rem;
+}
+
+.button {
+    padding: 12px 24px;
+    border: 2px solid var(--blazer);
+    border-radius: 8px;
+    background: var(--blazer);
+    color: rgb(var(--shade));
+    font-weight: 650;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.15s ease;
+}
+
+.button:hover {
+    border-color: #fff;
+    background: #fff;
+}
+
+.button-quiet {
+    background: transparent;
+    color: #fff;
+}
+
+.button-quiet:hover {
+    color: rgb(var(--shade));
+}
+
+.specialties,
+.insurance {
+    columns: 2;
+    column-gap: 36px;
+}
+
+.specialties {
+    font-family: var(--heading);
+    font-size: 1.2rem;
+    line-height: 1.4;
+}
+
+.specialties li {
+    padding: 9px 0;
+    break-inside: avoid;
+}
+
+.insurance {
+    margin-bottom: 1.5rem;
+}
+
+.insurance li {
+    padding: 4px 0;
+    line-height: 1.5;
+    break-inside: avoid;
+}
+
+.fees {
+    margin-bottom: 1.5rem;
+}
+
+.fees div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.fees dt {
+    font-weight: 650;
+}
+
+.fees dt span,
+.records span {
+    display: block;
+    color: var(--soft);
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.fees dd {
+    margin: 0;
+    font-family: var(--heading);
+    font-size: 1.3rem;
+}
+
+.records li + li {
+    margin-top: 1.1rem;
+}
+
+.records strong {
+    font-weight: 600;
+}
+
+details {
+    border-bottom: 1px solid var(--line);
+}
+
+summary {
+    padding: 18px 0;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+summary:hover {
+    color: var(--blazer);
+}
+
+.contact-links {
+    display: flex;
+    gap: 28px;
+    margin-top: 2rem;
+}
+
+.contact-links a {
+    padding: 8px 0;
+}
+
+@media (max-width: 1280px) {
+    .specialties,
+    .insurance {
+        columns: 1;
+    }
+}
+
+/* Phones and upright tablets have no room beside her, so the text starts below her and scrolls over. */
+@media (max-width: 1000px), (max-aspect-ratio: 1/1) {
+    .backdrop img {
+        object-position: 50% 0;
+    }
+
+    .backdrop::after {
+        background: linear-gradient(transparent 35%, rgb(var(--shade) / 88%) 68%);
+    }
+
+    .header {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        left: 12px;
+    }
+
+    .header nav {
+        justify-content: space-between;
+    }
+
+    .header a {
+        padding: 8px clamp(4px, 1.6vw, 16px);
+        font-size: clamp(0.8rem, 3.6vw, 1rem);
+    }
+
+    .hero,
+    .section {
+        width: auto;
+        margin: 0;
+        padding-right: var(--gutter);
+        padding-left: var(--gutter);
+    }
+
+    .hero {
+        padding-bottom: 40px;
+    }
+
+    .section {
+        background: rgb(var(--shade) / 82%);
+    }
+
+    #about {
+        background: linear-gradient(transparent, rgb(var(--shade) / 82%) 120px);
+    }
+}
+
+@media (max-width: 520px) {
+    .button {
+        flex: 1 1 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}

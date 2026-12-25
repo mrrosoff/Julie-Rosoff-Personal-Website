@@ -1,30 +1,28 @@
-# Julie Rosoff's Personal Website
+# Julie Rosoff's Website
 
-### Your Path to Mental Wellness
+The website of Julie Rosoff, Ph.D., clinical psychologist: [julierosoff.com](https://julierosoff.com).
 
-## Quick Start
-
-First, download the required npm packages.
+## Getting Started
 
 ```bash
+nvm use
 npm install
+npm start
 ```
 
-Then, run the appropriate command for your purposes.
+| Command          | What it does                                         |
+| ---------------- | ---------------------------------------------------- |
+| `npm test`       | Runs the unit tests, then the smoke tests in browsers |
+| `npm run build`  | Type checks and builds the site into `dist`          |
+| `npm run lint`   | Lints everything                                     |
+| `npm run format` | Formats everything                                   |
 
-```bash
-npm run [start / build]
-```
+The smoke tests need browsers the first time: `npx playwright install chromium webkit`.
 
-### Deployment
+Pushing to `master` deploys. Cloudflare Pages builds and serves the site, and GitHub Actions runs the checks.
 
-On every push to main, a new branch will be created using GitHub actions, containing source code needed for a GitHub Pages deployment. To finish the setup, do the following:
+## How It Works
 
-1. Go to `Settings` in your repository.
-2. Click `Pages` on the left menu.
-3. Select the `gh-pages` branch from the dropdown. Leave `root` as `/`.
-4. Your site will go live!
+**To change any text, fee or insurance plan**, edit `site/content.ts`. The page, the structured data for search engines and `llms.txt` for AI assistants are all generated from it. The title and link preview text are in `index.html`.
 
-For additional configuration, you can add a custom domain and HTTPS support.
-
-If you are looking for a full stack web application built on AWS and GitHub pages, see [here](https://github.com/mrrosoff/React-Lambda-Full-Stack).
+**The page** is written in React and rendered to plain HTML at build time. No JavaScript is sent to the browser, so it loads quickly and crawlers can read all of it.

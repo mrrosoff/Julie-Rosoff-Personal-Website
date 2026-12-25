@@ -1,12 +1,10 @@
 {
+    "$schema": "https://json.schemastore.org/tsconfig",
+    "extends": "@tsconfig/vite-react/tsconfig.json",
     "compilerOptions": {
+        "strict": true,
         "lib": ["DOM", "ESNext"],
-        "isolatedModules": true,
-        "resolveJsonModule": true,
-        "noEmit": true,
-        "jsx": "react-jsx"
+        "types": ["node", "vite/client"]
     },
-    "references": [{ "path": "./tsconfig.node.json" }],
-    "extends": "@tsconfig/node22/tsconfig.json",
-    "$schema": "https://json.schemastore.org/tsconfig"
+    "include": ["site", "tst", "*.ts", "*.mts"]
 }
