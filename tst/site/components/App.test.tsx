@@ -27,7 +27,7 @@ describe("App", () => {
     it("should let keyboard users skip the menu", () => {
         render(<App />);
 
-        expect(screen.getByRole("link", { name: "Skip to content" })).toHaveAttribute(
+        expect(screen.getByRole("link", { name: "Skip to Content" })).toHaveAttribute(
             "href",
             `#${screen.getByRole("main").id}`
         );
