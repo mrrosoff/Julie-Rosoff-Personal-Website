@@ -1,4 +1,4 @@
-/** Animates the menu. Without this script its links still work as plain jumps down the page. */
+/** Animates the menu and the scroll arrow. Without this script their links still work. */
 const nav = document.querySelector("nav");
 if (!nav) {
     throw Error("Missing Menu");
@@ -38,3 +38,12 @@ document.querySelectorAll("main section[id], footer[id]").forEach((section) => {
 new ResizeObserver(() => {
     moveHighlight(nav);
 }).observe(nav);
+
+// The arrow has done its job after the first scroll, so it fades and stays away.
+window.addEventListener(
+    "scroll",
+    () => {
+        document.documentElement.toggleAttribute("data-scrolled", true);
+    },
+    { once: true }
+);

@@ -83,6 +83,17 @@ describe("reading a section", () => {
     });
 });
 
+describe("the scroll arrow", () => {
+    it("should go away on the first scroll", () => {
+        const page = document.documentElement;
+        expect(page).not.toHaveAttribute("data-scrolled");
+
+        window.dispatchEvent(new Event("scroll"));
+
+        expect(page).toHaveAttribute("data-scrolled");
+    });
+});
+
 describe("a page without a menu", () => {
     it("should fail clearly", async () => {
         vi.resetModules();

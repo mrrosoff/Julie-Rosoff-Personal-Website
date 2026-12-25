@@ -207,23 +207,30 @@ main:focus {
     padding: 96px 0 clamp(48px, 12vh, 128px);
 }
 
-/* Centered on the screen, at the foot of the opening. */
+/* Beneath the buttons. The offset is for its tap area, which is wider than the arrow itself. */
 .scroll-down {
     position: absolute;
-    bottom: 10px;
-    left: calc(50vw - var(--gutter));
+    bottom: 24px;
+    left: -12px;
     display: grid;
     place-items: center;
     width: 44px;
     height: 44px;
     color: #fff;
     opacity: 0.8;
-    translate: -50%;
+    transition:
+        opacity 400ms,
+        visibility 400ms;
     animation: nudge 2.4s ease-in-out infinite;
 }
 
 .scroll-down:hover {
     opacity: 1;
+}
+
+[data-scrolled] .scroll-down {
+    visibility: hidden;
+    opacity: 0;
 }
 
 @keyframes nudge {
@@ -487,11 +494,7 @@ p + h3 {
 
 @media (height <= 500px) {
     .hero {
-        padding: 40px 0 56px;
-    }
-
-    .scroll-down {
-        bottom: 2px;
+        padding: 40px 0;
     }
 }
 
@@ -522,12 +525,12 @@ p + h3 {
     }
 
     .scroll-down {
-        bottom: 2px;
-        left: 50%;
+        bottom: 6px;
+        left: calc(var(--gutter) - 12px);
     }
 
     .hero-text {
-        padding: 5rem var(--gutter) 3.25rem;
+        padding: 5rem var(--gutter) 2rem;
         background: linear-gradient(
             transparent,
             rgb(var(--shade) / 60%) 5rem,
@@ -572,8 +575,17 @@ p + h3 {
 }
 
 /* Phones have no menu: the page is one short scroll, with ways to get in touch at both ends. */
+
+/* Room for the arrow beneath the buttons, on screens that stack and still show it. */
+@media (aspect-ratio <= 1/1) and (width > 700px) {
+    .hero-text {
+        padding-bottom: 3.25rem;
+    }
+}
+
 @media (width <= 700px), (height <= 500px) {
-    .header {
+    .header,
+    .scroll-down {
         display: none;
     }
 
