@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-type RowProps = { mark: ReactNode; title: string; details: (string | undefined)[]; year?: number };
+type RowProps = { mark?: ReactNode; title: string; details: (string | undefined)[]; year?: number };
 
 const Row = ({ mark, title, details, year }: RowProps) => (
     <li>

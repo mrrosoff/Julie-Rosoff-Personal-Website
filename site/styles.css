@@ -275,17 +275,23 @@ p + h3 {
     background-color: rgb(255 255 255 / 14%);
 }
 
+/* Icons and logos match the size of the text beside them. Each is as tall as its line of text, so it
+   sits centered on it. */
+.button svg,
+.grid :is(img, svg),
+.rows :is(img, svg),
+.links svg {
+    flex: none;
+    width: 20px;
+    height: 1lh;
+    object-fit: contain;
+}
+
 .button svg,
 .grid svg,
 .rows svg,
 .links svg {
-    flex: none;
     color: var(--blazer);
-}
-
-.button svg {
-    width: 20px;
-    height: 20px;
 }
 
 /* Specialties and insurance plans, each with an icon. */
@@ -299,7 +305,7 @@ p + h3 {
 
 .grid li {
     display: flex;
-    gap: 14px;
+    gap: 12px;
     align-items: flex-start;
 }
 
@@ -315,11 +321,6 @@ p + h3 {
 
 .panel + .actions {
     margin-top: 1rem;
-}
-
-.logo {
-    flex: none;
-    margin: -2px 0;
 }
 
 /* The free consultation across the top, with the two sessions side by side beneath it. */
@@ -373,12 +374,16 @@ p + h3 {
     margin-top: 1.5rem;
 }
 
-/* Credentials: a mark, a title with its year, and the details beneath. */
+/* Credentials: a title with its year, the details beneath, and sometimes a logo or icon. */
 .rows li {
     display: grid;
-    grid-template-columns: 28px 1fr auto;
-    column-gap: 14px;
+    grid-template-columns: 1fr auto;
+    column-gap: 12px;
     line-height: 1.5;
+}
+
+.rows li:has(img, svg) {
+    grid-template-columns: 20px 1fr auto;
 }
 
 .rows li + li {
@@ -395,17 +400,11 @@ p + h3 {
 }
 
 .rows span {
+    grid-column: 1 / -1;
+}
+
+.rows li:has(img, svg) span {
     grid-column: 2 / -1;
-}
-
-/* Centered on the first line of the title. */
-.rows li > :first-child {
-    align-self: start;
-    margin: 0;
-}
-
-.rows svg {
-    margin-top: 1.5px;
 }
 
 .links {
@@ -423,21 +422,13 @@ p + h3 {
 
 .links a {
     display: flex;
-    gap: 14px;
+    gap: 12px;
     align-items: center;
     padding: 0.8rem 0;
     color: #fff;
     font-weight: 500;
     text-decoration: none;
     transition: color 0.2s ease;
-}
-
-/* As wide as the logos, so the text in every list lines up. */
-.grid svg,
-.rows svg,
-.links svg {
-    width: 28px;
-    height: 24px;
 }
 
 .links a:hover {
