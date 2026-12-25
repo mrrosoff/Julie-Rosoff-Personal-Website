@@ -46,12 +46,12 @@ h1 {
 }
 
 h2 {
-    margin-bottom: 1.75rem;
+    margin-bottom: 2rem;
     font-size: clamp(2.1rem, 3.6vw, 3.4rem);
 }
 
 h3 {
-    margin: 2.25rem 0 0.75rem;
+    margin: 3rem 0 0.75rem;
     color: var(--blazer);
     font-size: 1.125rem;
     font-weight: 650;
@@ -59,7 +59,7 @@ h3 {
 
 p {
     max-width: 36em;
-    margin: 0 0 1.25rem;
+    margin: 0 0 1.5rem;
     text-wrap: pretty;
 }
 
@@ -129,37 +129,81 @@ main:focus {
     top: 20px;
     right: 24px;
     z-index: 2;
+    view-transition-name: menu;
 }
 
 .header nav {
+    position: relative;
     display: flex;
     gap: 2px;
     padding: 4px;
-    border-radius: 12px;
-    background: rgb(var(--shade) / 72%);
-    backdrop-filter: blur(14px);
+    border: 1px solid rgb(255 255 255 / 14%);
+    border-radius: 27px;
+    background: rgb(var(--shade) / 78%);
+    box-shadow: 0 8px 28px rgb(var(--shade) / 35%);
+    backdrop-filter: blur(18px) saturate(1.4);
+}
+
+/* The highlight behind the current link. site/index.ts tells it where to go. */
+.header nav::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--width, 0);
+    height: var(--height, 0);
+    border-radius: 22px;
+    background: var(--blazer);
+    opacity: 0;
+    transform: translate(var(--x, 0), var(--y, 0));
+}
+
+.header nav[data-ready]::before {
+    opacity: 1;
+    transition:
+        transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+        width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+        opacity 0.2s ease;
 }
 
 .header a {
+    position: relative;
     display: flex;
     align-items: center;
     min-height: 44px;
-    padding: 8px clamp(8px, 1.1vw, 16px);
-    border-radius: 8px;
+    padding: 8px clamp(10px, 1.2vw, 18px);
+    border-radius: 22px;
     color: #fff;
     font-size: 1rem;
     font-weight: 550;
     text-decoration: none;
-    transition: background 0.15s ease;
+    transition:
+        color 0.25s ease,
+        background 0.15s ease;
 }
 
 .header a:hover {
-    background: rgb(255 255 255 / 16%);
+    background: rgb(255 255 255 / 12%);
 }
 
 .header a[aria-current] {
-    background: var(--blazer);
+    background: none;
     color: rgb(var(--shade));
+}
+
+/* Changing section fades the text. The photo is the same in both, so it appears to hold still, and
+   the menu is left out so its highlight can slide. */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.25s;
+}
+
+::view-transition-old(menu) {
+    display: none;
+}
+
+::view-transition-new(menu) {
+    animation: none;
 }
 
 .hero,
@@ -191,6 +235,10 @@ main:focus {
     padding: clamp(56px, 11vh, 120px) 0;
 }
 
+h2 + h3 {
+    margin-top: 0;
+}
+
 .section > :last-child {
     margin-bottom: 0;
 }
@@ -217,13 +265,16 @@ main:focus {
 }
 
 .button {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
     padding: 12px 24px;
     border: 2px solid var(--blazer);
     border-radius: 8px;
     background: var(--blazer);
     color: rgb(var(--shade));
     font-weight: 650;
-    text-align: center;
     text-decoration: none;
     overflow-wrap: anywhere;
     transition: background 0.15s ease;
@@ -243,135 +294,137 @@ main:focus {
     color: rgb(var(--shade));
 }
 
-.specialties {
+.profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    margin-top: 1rem;
+}
+
+.profile {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+    color: #fff;
+    font-weight: 550;
+    text-decoration-color: var(--blazer);
+    text-underline-offset: 4px;
+}
+
+.profile:hover {
+    color: var(--blazer);
+}
+
+.specialties,
+.insurance {
     display: grid;
-    grid-template-columns: 1fr 1fr;
     column-gap: 36px;
+}
+
+.specialties {
+    grid-template-columns: 1fr 1fr;
     font-family: var(--heading);
     font-size: 1.2rem;
     line-height: 1.4;
 }
 
-.insurance,
-.places {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 36px;
+.specialties li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
 }
 
 .insurance {
     grid-template-columns: max-content 1fr;
+    row-gap: 0.5rem;
     margin-bottom: 1.5rem;
-}
-
-.places {
-    row-gap: 1.25rem;
-}
-
-.specialties li {
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-.insurance li {
-    padding: 4px 0;
     line-height: 1.5;
-    break-inside: avoid;
 }
 
-.fees {
-    margin-bottom: 1.5rem;
-}
-
-.fees div,
-.degrees li {
+/* Fees, degrees, training and affiliations all share these rows. */
+.rows > * {
     display: flex;
     flex-wrap: wrap;
+    gap: 4px 24px;
     align-items: baseline;
     justify-content: space-between;
-    gap: 24px;
-    padding: 16px 0;
+    padding: 1rem 0;
     border-bottom: 1px solid var(--line);
+    line-height: 1.5;
 }
 
-.fees dt,
-.degrees div {
+.rows > :first-child {
+    padding-top: 0.25rem;
+}
+
+.rows dt,
+.rows li > div {
     flex: 1 1 6em;
 }
 
-.fees dt {
+.rows dt,
+.rows strong {
     font-weight: 650;
 }
 
-.fees dt span,
-.records span {
+.rows span {
     display: block;
+    margin-top: 0.125rem;
     color: var(--soft);
     font-size: 1rem;
     font-weight: 400;
+    text-wrap: balance;
 }
 
-.fees dd,
-.degrees time {
+.rows dd,
+.rows time {
     margin: 0;
     font-family: var(--heading);
     font-size: 1.3rem;
 }
 
-.degrees li:first-child,
-.fees div:first-child {
-    padding-top: 4px;
+dl + p {
+    margin-top: 1.5rem;
 }
 
-.records strong {
-    font-weight: 600;
-}
-
-#contact p:first-of-type {
+#contact p {
     font-size: 1.3rem;
     line-height: 1.6;
 }
 
+#contact .actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
 #contact .button {
-    padding: 16px 28px;
-    font-size: 1.2rem;
-}
-
-.contact-links {
-    display: flex;
-    gap: 28px;
-    margin-top: 2rem;
-}
-
-.contact-links a {
-    padding: 8px 0;
+    padding: 16px 20px;
+    white-space: nowrap;
 }
 
 @media (width <= 1280px) {
     .specialties,
-    .insurance,
-    .places {
+    .insurance {
         grid-template-columns: 1fr;
     }
 }
 
-/* Below this width the menu would touch the text beside it, so it becomes a bar across the top.
+/* Below this width the menu would touch the text beside it, so it moves to the middle of the top.
    In em, so it also does for people whose browser text is enlarged. */
 @media (width <= 74em), (aspect-ratio <= 1/1) {
     .header {
         inset: 0 0 auto;
+        padding: 8px 8px 20px;
+        background: linear-gradient(rgb(var(--shade) / 92%) 45%, transparent);
+        pointer-events: none;
     }
 
     .header nav {
         flex-wrap: wrap;
         justify-content: space-between;
-        padding: 4px calc(var(--gutter) - 12px);
-        border-radius: 0;
-        background: rgb(var(--shade) / 92%);
-    }
-
-    .header a {
-        padding: 8px 12px;
+        max-width: 640px;
+        margin: 0 auto;
+        pointer-events: auto;
     }
 
     /* In rem, so headings stay clear of the menu when text is enlarged and it wraps. */
@@ -380,14 +433,9 @@ main:focus {
     }
 }
 
-/* A phone on its side is too short to give up space to a fixed menu. */
 @media (height <= 500px) {
-    .header {
-        position: absolute;
-    }
-
     .hero {
-        padding: 72px 0 32px;
+        padding: 40px 0;
     }
 }
 
@@ -429,32 +477,23 @@ main:focus {
         background: rgb(var(--shade) / 86%);
     }
 
-    #about {
-        background: linear-gradient(transparent, rgb(var(--shade) / 86%) 120px);
-    }
-
     #contact {
         min-height: 100svh;
+    }
+
+    #about {
+        background: linear-gradient(transparent, rgb(var(--shade) / 86%) 120px);
     }
 }
 
 @media (width <= 520px) {
-    .header a {
-        padding: 8px 6px;
-        font-size: 0.9rem;
-    }
-
-    .header nav {
-        padding: 4px calc(var(--gutter) - 6px);
-    }
-
-    .fees dd,
-    .degrees time {
+    .rows dd,
+    .rows time {
         font-size: 1.15rem;
     }
 
     #about p:first-of-type,
-    #contact p:first-of-type {
+    #contact p {
         font-size: 1.2rem;
     }
 
@@ -464,20 +503,27 @@ main:focus {
 }
 
 /* Six links do not fit the smallest phones, and scrolling up already leads home. */
-@media (width <= 360px) {
-    .header nav {
-        gap: 0;
-        padding: 4px calc(var(--gutter) - 4px);
-    }
 
-    .header a {
-        padding: 8px 4px;
+/* On tall phones the opening text sits just under her face, so every link fits on screen. */
+@media (width <= 560px) and (height >= 740px) {
+    .hero {
+        padding-top: 48lvh;
+        padding-bottom: 2rem;
     }
 }
 
-@media (width <= 400px) {
-    .header a[href="#home"] {
+/* Phones have no menu: the page is one short scroll, with ways to get in touch at both ends. */
+@media (width <= 700px), (height <= 500px) {
+    .header {
         display: none;
+    }
+
+    .section {
+        padding-top: 3.5rem;
+    }
+
+    #contact {
+        min-height: 0;
     }
 }
 
@@ -507,7 +553,8 @@ main:focus {
         scroll-behavior: auto;
     }
 
-    a {
+    a,
+    .header nav::before {
         transition: none !important;
     }
 }

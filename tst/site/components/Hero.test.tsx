@@ -23,4 +23,17 @@ describe("Hero", () => {
             "mailto:drjulierosoff@gmail.com"
         );
     });
+
+    it("should link to the profiles people check first", () => {
+        render(<Hero />);
+
+        expect(screen.getByRole("link", { name: "Psychology Today" })).toHaveAttribute(
+            "href",
+            expect.stringContaining("psychologytoday.com")
+        );
+        expect(screen.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
+            "href",
+            "https://www.linkedin.com/in/julie-rosoff"
+        );
+    });
 });

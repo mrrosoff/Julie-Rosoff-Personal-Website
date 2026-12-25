@@ -1,4 +1,6 @@
 import { PRACTICE } from "../content";
+import Icon from "./Icon";
+import Profiles from "./Profiles";
 
 const Contact = () => (
     <footer className="section" id="contact">
@@ -10,16 +12,15 @@ const Contact = () => (
         </p>
         <div className="actions">
             <a className="button" href={PRACTICE.phoneLink}>
+                <Icon name="phone" />
                 Call {PRACTICE.phone}
             </a>
             <a className="button button-quiet" href={`mailto:${PRACTICE.email}`}>
+                <Icon name="email" />
                 {PRACTICE.email}
             </a>
+            <Profiles className="button button-quiet" />
         </div>
-        <p className="contact-links">
-            <a href={PRACTICE.psychologyToday}>Psychology Today</a>
-            <a href={PRACTICE.linkedIn}>LinkedIn</a>
-        </p>
     </footer>
 );
 

@@ -3,7 +3,7 @@ import Section from "./Section";
 
 const Fees = () => (
     <Section id="fees" title="Fees and insurance">
-        <dl className="fees">
+        <dl className="rows">
             {FEES.map(({ name, detail, price }) => (
                 <div key={name}>
                     <dt>
