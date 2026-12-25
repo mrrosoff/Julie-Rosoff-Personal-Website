@@ -29,7 +29,7 @@ ${ABOUT.join("\n\n")}
 
 ## Specialties
 
-${list(SPECIALTIES)}
+${list(SPECIALTIES.map(({ name }) => name))}
 
 ## Approach
 

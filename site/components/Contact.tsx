@@ -9,7 +9,7 @@ const Contact = () => (
             minute consultation to determine if we are a good fit. I look forward to connecting with
             you soon!
         </p>
-        <div className="links">
+        <div className="links panel">
             <a href={PRACTICE.phoneLink}>
                 <Icon name="phone" />
                 Call {PRACTICE.phone}

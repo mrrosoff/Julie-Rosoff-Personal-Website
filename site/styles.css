@@ -281,6 +281,7 @@ h2 + h3 {
 }
 
 .button svg,
+.grid svg,
 .links svg {
     flex: none;
     color: var(--blazer);
@@ -291,44 +292,34 @@ h2 + h3 {
     height: 20px;
 }
 
-.specialties,
-.insurance {
+/* Specialties and insurance plans, each with an icon. */
+.grid {
     display: grid;
-    column-gap: 36px;
-}
-
-.specialties {
     grid-template-columns: 1fr 1fr;
-    font-family: var(--heading);
-    font-size: 1.2rem;
-    line-height: 1.4;
-}
-
-.specialties li {
-    padding: 0.4rem 0;
-}
-
-.insurance {
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem 24px;
-    margin: 1rem 0 2rem;
+    gap: 1rem 24px;
     font-size: 1.0625rem;
-    line-height: 1.3;
+    line-height: 1.35;
 }
 
-.insurance li {
+.grid li {
     display: flex;
     gap: 14px;
     align-items: center;
 }
 
-.logo {
-    flex: none;
+.panel {
+    padding: 20px;
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: 12px;
+    background: rgb(255 255 255 / 5%);
 }
 
-/* Keeps each price near its session. */
-dl.rows {
-    max-width: 30rem;
+.panel + p {
+    margin-top: 1.25rem;
+}
+
+.logo {
+    flex: none;
 }
 
 /* Fees, degrees, training and affiliations all share these rows. */
@@ -338,12 +329,18 @@ dl.rows {
     gap: 4px 24px;
     align-items: baseline;
     justify-content: space-between;
-    padding: 0.7rem 0;
+    padding: 0.9rem 0;
     line-height: 1.5;
 }
 
-.rows > :first-child {
-    padding-top: 0.25rem;
+.rows,
+.links {
+    padding: 0 20px;
+}
+
+.rows > * + *,
+.links > * + * {
+    border-top: 1px solid rgb(255 255 255 / 12%);
 }
 
 .rows dt,
@@ -377,10 +374,6 @@ dl.rows {
     font-size: 1.3rem;
 }
 
-dl + p {
-    margin-top: 1.5rem;
-}
-
 #contact p {
     font-size: 1.3rem;
     line-height: 1.6;
@@ -390,7 +383,7 @@ dl + p {
     display: flex;
     gap: 14px;
     align-items: center;
-    padding: 0.55rem 0;
+    padding: 0.8rem 0;
     color: #fff;
     font-weight: 500;
     text-decoration: none;
@@ -398,6 +391,7 @@ dl + p {
 }
 
 /* As wide as the logos, so the text in every list lines up. */
+.grid svg,
 .links svg {
     width: 32px;
     height: 24px;
@@ -405,12 +399,6 @@ dl + p {
 
 .links a:hover {
     color: var(--blazer);
-}
-
-@media (width <= 1280px) {
-    .specialties {
-        grid-template-columns: 1fr;
-    }
 }
 
 /* Below this width the menu would touch the text beside it, so it moves to the middle of the top.
@@ -508,7 +496,7 @@ dl + p {
         font-size: 0.9375rem;
     }
 
-    .insurance {
+    .grid {
         grid-template-columns: 1fr;
     }
 }

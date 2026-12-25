@@ -50,7 +50,7 @@ export function structuredData() {
                 email: PRACTICE.email,
                 address: ADDRESS,
                 worksFor: { "@id": BUSINESS },
-                knowsAbout: [...SPECIALTIES, ...METHODS],
+                knowsAbout: [...SPECIALTIES.map(({ name }) => name), ...METHODS],
                 alumniOf: [...new Set(DEGREES.map(({ school }) => school))].map((name) => ({
                     "@type": "CollegeOrUniversity",
                     name
