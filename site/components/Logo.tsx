@@ -3,8 +3,8 @@ const Logo = ({ name }: { name: string }) => (
     <img
         className="logo"
         src={`/images/logos/${name}.webp`}
-        width={32}
-        height={32}
+        width={28}
+        height={28}
         loading="lazy"
         alt=""
     />

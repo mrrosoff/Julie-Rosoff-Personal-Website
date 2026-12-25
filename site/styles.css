@@ -51,14 +51,16 @@ h2 {
 }
 
 h3 {
-    margin: 2.5rem 0 0.75rem;
+    margin: 2.25rem 0 0.9rem;
     color: var(--blazer);
-    font-size: 1rem;
-    font-weight: 600;
+    font-family: var(--heading);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.25;
 }
 
 p {
-    max-width: 36em;
+    max-width: 40em;
     margin: 0 0 1.5rem;
     text-wrap: pretty;
 }
@@ -124,6 +126,16 @@ main:focus {
     );
 }
 
+/* Glass is for what people use or look up: the menu, buttons, fees, insurance and contact details.
+   Everything there is to read floats on the photo. */
+.header nav,
+.button,
+.panel {
+    border: 1px solid rgb(255 255 255 / 18%);
+    background: rgb(255 255 255 / 6%);
+    backdrop-filter: blur(3px);
+}
+
 .header {
     position: fixed;
     top: 20px;
@@ -137,11 +149,8 @@ main:focus {
     display: flex;
     gap: 2px;
     padding: 4px;
-    border: 1px solid rgb(255 255 255 / 14%);
-    border-radius: 12px;
-    background: rgb(var(--shade) / 78%);
-    box-shadow: 0 8px 28px rgb(var(--shade) / 35%);
-    backdrop-filter: blur(18px) saturate(1.4);
+    border-radius: 14px;
+    background: rgb(var(--shade) / 58%);
 }
 
 /* The highlight behind the current link. site/index.ts tells it where to go. */
@@ -152,7 +161,7 @@ main:focus {
     left: 0;
     width: var(--width, 0);
     height: var(--height, 0);
-    border-radius: 8px;
+    border-radius: 10px;
     background: rgb(255 255 255 / 16%);
     opacity: 0;
     transform: translate(var(--x, 0), var(--y, 0));
@@ -172,7 +181,7 @@ main:focus {
     align-items: center;
     min-height: 40px;
     padding: 8px clamp(10px, 1.1vw, 16px);
-    border-radius: 8px;
+    border-radius: 10px;
     color: #fff;
     font-size: 0.9375rem;
     font-weight: 500;
@@ -234,6 +243,10 @@ h2 + h3 {
     margin-top: 0;
 }
 
+p + h3 {
+    margin-top: 1.75rem;
+}
+
 .section > :last-child {
     margin-bottom: 0;
 }
@@ -265,19 +278,17 @@ h2 + h3 {
     align-items: center;
     min-height: 44px;
     padding: 8px 16px;
-    border: 1px solid rgb(255 255 255 / 18%);
-    border-radius: 8px;
-    background: rgb(255 255 255 / 10%);
+    border-radius: 10px;
     color: #fff;
     font-size: 1rem;
     font-weight: 500;
     text-decoration: none;
     white-space: nowrap;
-    transition: background 0.2s ease;
+    transition: background-color 0.2s ease;
 }
 
 .button:hover {
-    background: rgb(255 255 255 / 20%);
+    background-color: rgb(255 255 255 / 14%);
 }
 
 .button svg,
@@ -298,20 +309,18 @@ h2 + h3 {
     grid-template-columns: 1fr 1fr;
     gap: 1rem 24px;
     font-size: 1.0625rem;
-    line-height: 1.35;
+    line-height: 24px;
 }
 
 .grid li {
     display: flex;
     gap: 14px;
-    align-items: center;
+    align-items: flex-start;
 }
 
 .panel {
     padding: 20px;
-    border: 1px solid rgb(255 255 255 / 12%);
-    border-radius: 12px;
-    background: rgb(255 255 255 / 5%);
+    border-radius: 14px;
 }
 
 .panel + p {
@@ -320,6 +329,7 @@ h2 + h3 {
 
 .logo {
     flex: none;
+    margin: -2px 0;
 }
 
 /* Fees, degrees, training and affiliations all share these rows. */
@@ -333,14 +343,22 @@ h2 + h3 {
     line-height: 1.5;
 }
 
-.rows,
+.rows.panel,
 .links {
     padding: 0 20px;
 }
 
-.rows > * + *,
+.rows.panel > * + *,
 .links > * + * {
     border-top: 1px solid rgb(255 255 255 / 12%);
+}
+
+.rows:not(.panel) > * {
+    padding: 0 0 1.1rem;
+}
+
+.rows:not(.panel) > :last-child {
+    padding-bottom: 0;
 }
 
 .rows dt,
@@ -355,7 +373,7 @@ h2 + h3 {
 
 .rows .logo {
     align-self: flex-start;
-    margin: 6px -8px 0 0;
+    margin: -1px -10px 0 0;
 }
 
 .rows span {
@@ -372,6 +390,7 @@ h2 + h3 {
     margin: 0;
     font-family: var(--heading);
     font-size: 1.3rem;
+    line-height: 1;
 }
 
 #contact p {
@@ -393,7 +412,7 @@ h2 + h3 {
 /* As wide as the logos, so the text in every list lines up. */
 .grid svg,
 .links svg {
-    width: 32px;
+    width: 28px;
     height: 24px;
 }
 
@@ -521,8 +540,11 @@ h2 + h3 {
         --veil: 98%;
     }
 
-    .header nav {
+    .header nav,
+    .button,
+    .panel {
         background: rgb(var(--shade));
+        backdrop-filter: none;
     }
 
     .backdrop::after {

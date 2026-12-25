@@ -9,7 +9,7 @@ const Training = () => (
             {LICENSE.issuer} License {LICENSE.number}, first licensed {LICENSE.since}
         </p>
         <h3>Education</h3>
-        <ul className="rows panel">
+        <ul className="rows">
             {DEGREES.map(({ degree, school, detail, logo, year }) => (
                 <Row
                     key={degree}
@@ -21,13 +21,13 @@ const Training = () => (
             ))}
         </ul>
         <h3>Professional Training</h3>
-        <ul className="rows panel">
+        <ul className="rows">
             {CLINICAL_TRAINING.map(({ role, place }) => (
                 <Row key={place} title={role} details={[place]} />
             ))}
         </ul>
         <h3>Affiliations</h3>
-        <ul className="rows panel">
+        <ul className="rows">
             {AFFILIATIONS.map(({ name, detail }) => (
                 <Row key={name} title={name} details={[detail]} />
             ))}
