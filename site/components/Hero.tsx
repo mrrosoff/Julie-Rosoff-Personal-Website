@@ -1,6 +1,5 @@
 import { PRACTICE } from "../content";
 import Icon from "./Icon";
-import Profiles from "./Profiles";
 
 const Hero = () => (
     <section className="hero" id="home">
@@ -20,9 +19,6 @@ const Hero = () => (
                     <Icon name="email" />
                     Send an email
                 </a>
-            </div>
-            <div className="profiles">
-                <Profiles className="profile" />
             </div>
         </div>
     </section>
