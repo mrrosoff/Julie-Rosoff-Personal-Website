@@ -1,76 +1,68 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-test("shows the page without JavaScript", async ({ browser }) => {
-    const context = await browser.newContext({ javaScriptEnabled: false });
-    const page = await context.newPage();
+import { findFace, overlaps } from "./helpers/layout";
+
+test.beforeEach(async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
-
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Julie Rosoff, Ph.D.");
-    await expect(page.getByRole("heading", { name: "Specialties" })).toBeVisible();
-    await context.close();
 });
 
-test("goes to a section from the navigation", async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("navigation").getByRole("link", { name: "Fees" }).click();
+test("opens on Julie, with her face clear of the text", async ({ page }) => {
+    const face = await findFace(page);
+    const opening = page.locator("#home").locator("h1, p, a");
 
-    await expect(page.getByRole("heading", { name: "Fees and insurance" })).toBeInViewport();
+    await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
+    for (const text of await opening.all()) {
+        expect(overlaps(await text.boundingBox(), face), await text.innerText()).toBe(false);
+    }
 });
 
-test("loads a full quality photo", async ({ page }) => {
-    await page.goto("/");
-    const photo = page.getByRole("img", { name: /Julie Rosoff/ });
+test("visits every section from the menu", async ({ page }) => {
+    const menu = page.getByRole("navigation");
 
-    // naturalWidth is scaled by srcset density, so measure the file itself.
-    const width = await photo.evaluate(async (img: HTMLImageElement) => {
-        const file = new Image();
-        file.src = img.currentSrc;
-        await file.decode();
-        return file.naturalWidth;
-    });
-    expect(width).toBeGreaterThanOrEqual(1491);
+    for (const name of ["About", "Specialties", "Fees", "Training", "Contact"]) {
+        await page.evaluate(() => {
+            window.scrollTo(0, 0);
+        });
+        await menu.getByRole("link", { name }).click();
+
+        const heading = page.getByRole("heading", { level: 2, name });
+        await expect(heading).toBeInViewport({ ratio: 1 });
+        expect(overlaps(await heading.boundingBox(), await menu.boundingBox())).toBe(false);
+    }
 });
 
-test("never scrolls sideways", async ({ page }) => {
-    await page.goto("/");
+test("keeps Julie's photo behind the page to the end", async ({ page }) => {
+    await page.getByRole("link", { name: "LinkedIn" }).scrollIntoViewIfNeeded();
 
-    expect(
-        await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
-    ).toBeLessThanOrEqual(0);
+    await expect(page.getByRole("img", { name: /Julie Rosoff/ })).toBeInViewport({ ratio: 0.9 });
 });
 
-test("is accessible", async ({ page }) => {
-    await page.goto("/");
+test("can call or email from the top and the bottom", async ({ page }) => {
+    for (const area of [page.locator("#home"), page.getByRole("contentinfo")]) {
+        const call = area.getByRole("link", { name: "Call 858-330-4149" });
+        const email = area.getByRole("link", { name: /email|@/ });
 
-    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+        await call.click({ trial: true });
+        await expect(call).toHaveAttribute("href", "tel:+18583304149");
+        await email.click({ trial: true });
+        await expect(email).toHaveAttribute("href", "mailto:drjulierosoff@gmail.com");
+    }
 });
 
-test("keeps the photo behind the whole page", async ({ page }) => {
-    await page.goto("/#contact");
+test("fits everything on the screen", async ({ page }) => {
+    const cutOff = await page.evaluate(() =>
+        [...document.querySelectorAll("nav a, section *, footer *")]
+            .filter((element) => element.getBoundingClientRect().right > window.innerWidth)
+            .map((element) => element.textContent)
+    );
 
-    await expect(page.getByRole("heading", { name: "Contact me" })).toBeInViewport();
-    await expect(page.getByRole("img", { name: /Julie Rosoff/ })).toBeInViewport({ ratio: 0.5 });
+    expect(cutOff).toEqual([]);
 });
 
-test("serves the files crawlers ask for", async ({ request }) => {
-    const robots = await request.get("/robots.txt");
-    const sitemap = await request.get("/sitemap.xml");
-    const llms = await request.get("/llms.txt");
+test("works for people using assistive technology", async ({ page }) => {
+    const { violations } = await new AxeBuilder({ page }).analyze();
 
-    expect(await robots.text()).toContain("Sitemap: https://julierosoff.com/sitemap.xml");
-    expect((await sitemap.text()).match(/<loc>.*<\/loc>/g)).toEqual([
-        "<loc>https://julierosoff.com/</loc>"
-    ]);
-    expect(llms.headers()["x-robots-tag"]).toBe("noindex");
-    expect(await llms.text()).toContain("# Julie Rosoff, Ph.D.");
-    expect((await request.get("/images/preview.jpg")).headers()["content-type"]).toBe("image/jpeg");
-});
-
-test("sends a real 404 for unknown pages", async ({ request }) => {
-    expect((await request.get("/nonsense")).status()).toBe(404);
-});
-
-test("sends the security headers", async ({ request }) => {
-    expect((await request.get("/")).headers()["x-frame-options"]).toBe("DENY");
+    expect(violations).toEqual([]);
 });

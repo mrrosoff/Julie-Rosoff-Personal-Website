@@ -10,12 +10,12 @@ npm install
 npm start
 ```
 
-| Command          | What it does                                          |
-| ---------------- | ----------------------------------------------------- |
-| `npm test`       | Runs the unit tests, then the smoke tests in browsers |
-| `npm run build`  | Type checks and builds the site into `dist`           |
-| `npm run lint`   | Lints everything                                      |
-| `npm run format` | Formats everything                                    |
+| Command          | What it does                                              |
+| ---------------- | --------------------------------------------------------- |
+| `npm test`       | Runs the unit tests, then the smoke tests on four devices |
+| `npm run build`  | Type checks and builds the site into `dist`               |
+| `npm run lint`   | Lints everything                                          |
+| `npm run format` | Formats everything                                        |
 
 The smoke tests need browsers the first time: `npx playwright install chromium webkit`.
 

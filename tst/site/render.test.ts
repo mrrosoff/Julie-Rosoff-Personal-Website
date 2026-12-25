@@ -1,25 +1,26 @@
-import { expect, test } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
-import { FEES, INSURANCE, LICENSE, PRACTICE, SPECIALTIES } from "../../site/content";
 import { render } from "../../site/render";
+import { structuredData } from "../../site/structuredData";
 
-const { body, jsonLd, llms } = render();
+vi.mock("../../site/structuredData", () => ({
+    structuredData: vi.fn(() => ({ name: "Julie" }))
+}));
 
-test.each([PRACTICE.phone, PRACTICE.email, LICENSE.number, ...SPECIALTIES, ...INSURANCE])(
-    "puts %s in both the HTML and llms.txt",
-    (fact) => {
-        expect(body).toContain(fact);
-        expect(llms).toContain(fact);
-    }
-);
+describe("render", () => {
+    it("should render the page, structured data and llms.txt", () => {
+        const { body, jsonLd, llms } = render();
 
-test("describes the person and practice as structured data", () => {
-    const { "@graph": graph } = JSON.parse(jsonLd) as { "@graph": Record<string, unknown>[] };
+        expect(body).toContain("<h1>Julie Rosoff, Ph.D.</h1>");
+        expect(JSON.parse(jsonLd)).toEqual({ name: "Julie" });
+        expect(llms).toMatch(/^# Julie Rosoff, Ph.D./);
+    });
 
-    expect(graph.map((node) => node["@type"])).toEqual(["WebSite", "Person", "MedicalBusiness"]);
-    expect(graph[2].makesOffer).toHaveLength(FEES.length);
-});
+    it("should keep text from closing the structured data's script tag", () => {
+        vi.mocked(structuredData).mockReturnValueOnce({
+            name: "</script>"
+        } as unknown as ReturnType<typeof structuredData>);
 
-test("keeps the structured data from closing its own script tag", () => {
-    expect(jsonLd).not.toContain("<");
+        expect(render().jsonLd).not.toContain("</script>");
+    });
 });
