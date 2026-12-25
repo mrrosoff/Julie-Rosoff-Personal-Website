@@ -38,7 +38,9 @@ export default defineConfig({
     plugins: [prerender()],
     server: { port: 3000, strictPort: true, open: true },
     test: {
-        include: ["tst/site/**/*.test.ts"],
+        include: ["tst/site/**/*.test.{ts,tsx}"],
+        environment: "jsdom",
+        setupFiles: ["tst/setup.ts"],
         coverage: {
             provider: "v8",
             include: ["site/**/*.{ts,tsx}"],
