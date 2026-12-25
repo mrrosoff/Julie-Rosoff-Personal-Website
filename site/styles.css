@@ -275,37 +275,6 @@ a {
     font-weight: 600;
 }
 
-details {
-    border-bottom: 1px solid var(--line);
-}
-
-summary {
-    padding: 18px 0;
-    font-weight: 650;
-    cursor: pointer;
-}
-
-summary:hover {
-    color: var(--blazer);
-}
-
-.related li {
-    padding: 4px 0;
-}
-
-.topic {
-    padding-top: clamp(104px, 24vh, 240px);
-}
-
-.topic h1 {
-    margin-bottom: 1.75rem;
-}
-
-.topic h2 {
-    margin: 3rem 0 0.75rem;
-    font-size: 1.6rem;
-}
-
 .contact-links {
     display: flex;
     gap: 28px;
@@ -365,16 +334,8 @@ summary:hover {
         background: rgb(var(--shade) / 82%);
     }
 
-    .topic {
-        padding-top: 58svh;
-    }
-
     #about {
         background: linear-gradient(transparent, rgb(var(--shade) / 82%) 120px);
-    }
-
-    .topic {
-        background: linear-gradient(transparent 40svh, rgb(var(--shade) / 82%) 75svh);
     }
 }
 

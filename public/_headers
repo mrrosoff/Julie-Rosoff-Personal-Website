@@ -4,3 +4,8 @@
   X-Frame-Options: DENY
   Content-Security-Policy: frame-ancestors 'none'
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+
+# Only the home page should appear in search results.
+/llms.txt
+  X-Robots-Tag: noindex

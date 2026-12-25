@@ -32,13 +32,6 @@ test("loads a full quality photo", async ({ page }) => {
     expect(width).toBeGreaterThanOrEqual(1491);
 });
 
-test("opens a question", async ({ page }) => {
-    await page.goto("/");
-    await page.getByText("How much does therapy cost?").click();
-
-    await expect(page.getByText(/The first individual session is \$250/)).toBeVisible();
-});
-
 test("never scrolls sideways", async ({ page }) => {
     await page.goto("/");
 
@@ -47,21 +40,10 @@ test("never scrolls sideways", async ({ page }) => {
     ).toBeLessThanOrEqual(0);
 });
 
-for (const path of ["/", "/grief-therapy"]) {
-    test(`is accessible at ${path}`, async ({ page }) => {
-        await page.goto(path);
-
-        expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-    });
-}
-
-test("goes from a specialty to its page and back to the fees", async ({ page }) => {
+test("is accessible", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("link", { name: "Teens and young adults" }).click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Teens and young adults");
 
-    await page.getByRole("navigation").getByRole("link", { name: "Fees" }).click();
-    await expect(page).toHaveURL("/#fees");
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
 test("keeps the photo behind the whole page", async ({ page }) => {
@@ -77,7 +59,10 @@ test("serves the files crawlers ask for", async ({ request }) => {
     const llms = await request.get("/llms.txt");
 
     expect(await robots.text()).toContain("Sitemap: https://julierosoff.com/sitemap.xml");
-    expect(await sitemap.text()).toContain("<loc>https://julierosoff.com/</loc>");
+    expect((await sitemap.text()).match(/<loc>.*<\/loc>/g)).toEqual([
+        "<loc>https://julierosoff.com/</loc>"
+    ]);
+    expect(llms.headers()["x-robots-tag"]).toBe("noindex");
     expect(await llms.text()).toContain("# Julie Rosoff, Ph.D.");
     expect((await request.get("/images/preview.jpg")).headers()["content-type"]).toBe("image/jpeg");
 });

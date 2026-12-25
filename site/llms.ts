@@ -9,12 +9,10 @@ import {
     LICENSE,
     PAYMENT,
     PRACTICE,
-    QUESTIONS,
     SITE_URL,
     SPECIALTIES,
     formatPrice
 } from "./content";
-import { TOPICS } from "./topics";
 
 const list = (items: string[]) => items.map((item) => `- ${item}`).join("\n");
 
@@ -34,8 +32,6 @@ ${list(SPECIALTIES)}
 
 ${APPROACH}
 
-${TOPICS.map(({ path, heading, paragraphs }) => `## [${heading}](${SITE_URL}${path})\n\n${paragraphs.join("\n\n")}`).join("\n\n")}
-
 ## Fees
 
 ${list(FEES.map(({ name, detail, price }) => `${name} (${detail}): ${formatPrice(price)}`))}
@@ -54,10 +50,6 @@ ${list([
     ...CLINICAL_TRAINING.map(({ role, place }) => `${role}: ${place}`),
     ...AFFILIATIONS.map(({ name }) => name)
 ])}
-
-## Common Questions
-
-${QUESTIONS.map(({ question, answer }) => `### ${question}\n\n${answer}`).join("\n\n")}
 
 ## Contact
 

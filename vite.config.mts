@@ -2,49 +2,36 @@
 import { defineConfig, runnerImport } from "vite";
 import type { Plugin } from "vite";
 
-type Renderer = {
-    renderPage: (template: string, path: string) => string;
-    renderSite: (template: string) => Record<string, string>;
-};
+type Renderer = { render: () => { body: string; jsonLd: string; llms: string } };
 
-const renderer = async () => (await runnerImport<Renderer>("./site/render.tsx")).module;
+/** Renders the React components to HTML at build time, so crawlers get the full page. */
+function prerender(): Plugin {
+    const render = async () => {
+        const { module } = await runnerImport<Renderer>("./site/render.tsx");
+        return module.render();
+    };
 
-/** Renders the React components to HTML, so crawlers get the full text of every page. */
-function prerender(): Plugin[] {
-    return [
-        {
-            name: "prerender-dev",
-            apply: "serve",
-            transformIndexHtml: async (html, { originalUrl = "/" }) =>
-                (await renderer()).renderPage(html, originalUrl.split(/[?#]/)[0]),
-            handleHotUpdate({ file, server }) {
-                if (/\/site\/.*\.tsx?$/.test(file)) {
-                    server.ws.send({ type: "full-reload" });
-                }
+    return {
+        name: "prerender",
+        transformIndexHtml: {
+            order: "pre",
+            handler: async (html) => {
+                const { body, jsonLd } = await render();
+                return html
+                    .replace("<!--structured-data-->", () => jsonLd)
+                    .replace("<!--page-->", () => body);
             }
         },
-        {
-            name: "prerender-build",
-            apply: "build",
-            enforce: "post",
-            generateBundle: {
-                order: "post",
-                async handler(_, bundle) {
-                    const template = bundle["index.html"];
-                    if (template.type !== "asset") {
-                        throw Error("Missing index.html");
-                    }
-                    const site = (await renderer()).renderSite(template.source.toString());
-                    template.source = site["index.html"];
-                    for (const [fileName, source] of Object.entries(site)) {
-                        if (fileName !== "index.html") {
-                            this.emitFile({ type: "asset", fileName, source });
-                        }
-                    }
-                }
+        async generateBundle() {
+            const { llms } = await render();
+            this.emitFile({ type: "asset", fileName: "llms.txt", source: llms });
+        },
+        handleHotUpdate({ file, server }) {
+            if (/\/site\/.*\.tsx?$/.test(file)) {
+                server.ws.send({ type: "full-reload" });
             }
         }
-    ];
+    };
 }
 
 export default defineConfig({
