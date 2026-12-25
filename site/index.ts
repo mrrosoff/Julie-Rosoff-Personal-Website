@@ -39,11 +39,11 @@ new ResizeObserver(() => {
     moveHighlight(nav);
 }).observe(nav);
 
-// The arrow has done its job after the first scroll, so it fades and stays away.
-window.addEventListener(
-    "scroll",
-    () => {
+/** Fades the arrow for good once the page has clearly been scrolled, not just nudged. */
+function retireArrow() {
+    if (window.scrollY > window.innerHeight / 4) {
         document.documentElement.toggleAttribute("data-scrolled", true);
-    },
-    { once: true }
-);
+        window.removeEventListener("scroll", retireArrow);
+    }
+}
+window.addEventListener("scroll", retireArrow);

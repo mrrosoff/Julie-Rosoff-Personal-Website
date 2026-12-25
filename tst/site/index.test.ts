@@ -84,12 +84,21 @@ describe("reading a section", () => {
 });
 
 describe("the scroll arrow", () => {
-    it("should go away on the first scroll", () => {
+    function scrollTo(y: number) {
+        vi.stubGlobal("scrollY", y);
+        window.dispatchEvent(new Event("scroll"));
+    }
+
+    it("should survive a nudge, then go away for good after a real scroll", () => {
         const page = document.documentElement;
+
+        scrollTo(window.innerHeight * 0.1);
         expect(page).not.toHaveAttribute("data-scrolled");
 
-        window.dispatchEvent(new Event("scroll"));
+        scrollTo(window.innerHeight * 0.5);
+        expect(page).toHaveAttribute("data-scrolled");
 
+        scrollTo(0);
         expect(page).toHaveAttribute("data-scrolled");
     });
 });
