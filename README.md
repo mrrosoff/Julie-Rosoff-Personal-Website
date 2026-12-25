@@ -19,7 +19,7 @@ npm start
 
 The smoke tests need browsers the first time: `npx playwright install chromium webkit`.
 
-Pushing to `master` deploys. Cloudflare Pages builds and serves the site, and GitHub Actions runs the checks.
+Pushing to `main` deploys. Cloudflare Pages builds and serves the site, and GitHub Actions runs the checks.
 
 ## How It Works
 
