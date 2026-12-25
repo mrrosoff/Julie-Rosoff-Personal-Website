@@ -36,6 +36,7 @@ function prerender(): Plugin {
 
 export default defineConfig({
     plugins: [prerender()],
+    build: { modulePreload: { polyfill: false } },
     server: { port: 3000, strictPort: true, open: true },
     test: {
         include: ["tst/site/**/*.test.{ts,tsx}"],

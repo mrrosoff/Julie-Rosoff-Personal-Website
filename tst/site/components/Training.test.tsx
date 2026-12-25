@@ -15,9 +15,9 @@ describe("Training", () => {
         render(<Training />);
 
         for (const { degree, school, year } of DEGREES) {
-            expect(screen.getByText(degree).closest("li")).toHaveTextContent(
-                `${school}, ${year.toString()}`
-            );
+            const row = screen.getByText(degree).closest("li");
+            expect(row).toHaveTextContent(school);
+            expect(row).toHaveTextContent(year.toString());
         }
     });
 

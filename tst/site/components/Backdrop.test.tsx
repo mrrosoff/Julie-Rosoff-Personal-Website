@@ -10,11 +10,11 @@ describe("Backdrop", () => {
         expect(screen.getByRole("img", { name: /Dr. Julie Rosoff/ })).toBeInTheDocument();
     });
 
-    it("should switch to the portrait on upright screens", () => {
+    it("should switch to the portrait on upright or narrow screens", () => {
         const { container } = render(<Backdrop />);
         const source = container.querySelector("source");
 
-        expect(source).toHaveAttribute("media", "(max-aspect-ratio: 1/1)");
+        expect(source).toHaveAttribute("media", "(max-aspect-ratio: 1/1), (max-width: 560px)");
         expect(source?.srcset).toContain("portrait");
     });
 });

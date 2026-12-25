@@ -9,7 +9,7 @@ const LINKS = [
 
 const Header = () => (
     <header className="header">
-        <nav aria-label="Main">
+        <nav>
             {LINKS.map(({ text, id }) => (
                 <a key={id} href={`#${id}`}>
                     {text}
