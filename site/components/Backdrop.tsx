@@ -3,7 +3,7 @@ const Backdrop = () => (
     <div className="backdrop">
         <picture>
             <source
-                media="(max-aspect-ratio: 1/1)"
+                media="(max-aspect-ratio: 1/1), (max-width: 560px)"
                 type="image/webp"
                 srcSet="/images/portrait-1491.webp"
             />

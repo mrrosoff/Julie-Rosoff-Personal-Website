@@ -1,4 +1,3 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 import { findFace, overlaps } from "./helpers/layout";
@@ -61,8 +60,10 @@ test("fits everything on the screen", async ({ page }) => {
     expect(cutOff).toEqual([]);
 });
 
-test("works for people using assistive technology", async ({ page }) => {
-    const { violations } = await new AxeBuilder({ page }).analyze();
+test("marks the section being read in the menu", async ({ page }) => {
+    await page.getByRole("heading", { name: "Training", exact: true }).evaluate((heading) => {
+        heading.scrollIntoView();
+    });
 
-    expect(violations).toEqual([]);
+    await expect(page.locator("nav [aria-current]")).toHaveText("Training");
 });

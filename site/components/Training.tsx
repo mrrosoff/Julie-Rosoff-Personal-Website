@@ -8,14 +8,15 @@ const Training = () => (
             {LICENSE.issuer} License {LICENSE.number}, first licensed {LICENSE.since}
         </p>
         <h3>Education</h3>
-        <ul className="records">
+        <ul className="records degrees">
             {DEGREES.map(({ degree, detail, school, year }) => (
                 <li key={degree}>
-                    <strong>{degree}</strong>
-                    <span>
-                        {school}, {year}
-                    </span>
-                    {detail && <span>{detail}</span>}
+                    <div>
+                        <strong>{degree}</strong>
+                        <span>{school}</span>
+                        {detail && <span>{detail}</span>}
+                    </div>
+                    <time>{year}</time>
                 </li>
             ))}
         </ul>
