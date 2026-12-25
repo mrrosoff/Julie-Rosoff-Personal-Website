@@ -1,21 +1,8 @@
-# Idea Files
-
-.idea/workspace.xml
-
-# Node Files
-
 node_modules
-
-# Output Files
-
-build
 coverage
 dist
-lib
-out
-
-# Server Files
-
-dependency-reduced-pom.xml
-target
 .DS_Store
+.idea
+test-results
+playwright-report
+.wrangler

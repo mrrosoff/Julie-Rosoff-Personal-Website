@@ -1,0 +1,41 @@
+/// <reference types="vitest/config" />
+import { defineConfig, runnerImport } from "vite";
+import type { Plugin } from "vite";
+
+type Renderer = { render: () => { body: string; jsonLd: string; llms: string } };
+
+/** Renders the React components to HTML at build time, so crawlers get the full page. */
+function prerender(): Plugin {
+    const render = async () => {
+        const { module } = await runnerImport<Renderer>("./site/render.tsx");
+        return module.render();
+    };
+
+    return {
+        name: "prerender",
+        transformIndexHtml: {
+            order: "pre",
+            handler: async (html) => {
+                const { body, jsonLd } = await render();
+                return html
+                    .replace("<!--structured-data-->", () => jsonLd)
+                    .replace("<!--page-->", () => body);
+            }
+        },
+        async generateBundle() {
+            const { llms } = await render();
+            this.emitFile({ type: "asset", fileName: "llms.txt", source: llms });
+        },
+        handleHotUpdate({ file, server }) {
+            if (/\/site\/.*\.tsx?$/.test(file)) {
+                server.ws.send({ type: "full-reload" });
+            }
+        }
+    };
+}
+
+export default defineConfig({
+    plugins: [prerender()],
+    server: { port: 3000, strictPort: true, open: true },
+    test: { include: ["tst/site/**/*.test.ts"] }
+});
