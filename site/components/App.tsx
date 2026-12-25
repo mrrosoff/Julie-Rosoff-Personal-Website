@@ -10,7 +10,7 @@ import Training from "./Training";
 const App = () => (
     <>
         <a className="skip" href="#main">
-            Skip to content
+            Skip to Content
         </a>
         <Header />
         <main id="main" tabIndex={-1}>

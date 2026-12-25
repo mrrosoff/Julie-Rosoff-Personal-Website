@@ -52,7 +52,7 @@ test("keeps Julie's photo behind the page to the end", async ({ page }) => {
 test("can call or email from the top and the bottom", async ({ page }) => {
     for (const area of [page.locator("#home"), page.getByRole("contentinfo")]) {
         const call = area.getByRole("link", { name: "Call 858-330-4149" });
-        const email = area.getByRole("link", { name: /email|@/ });
+        const email = area.getByRole("link", { name: /Email|@/ });
 
         await call.click({ trial: true });
         await expect(call).toHaveAttribute("href", "tel:+18583304149");

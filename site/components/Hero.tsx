@@ -17,7 +17,7 @@ const Hero = () => (
                 </a>
                 <a className="button" href={`mailto:${PRACTICE.email}`}>
                     <Icon name="email" />
-                    Send an email
+                    Send An Email
                 </a>
             </div>
         </div>

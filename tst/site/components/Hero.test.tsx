@@ -18,7 +18,7 @@ describe("Hero", () => {
             "href",
             "tel:+18583304149"
         );
-        expect(screen.getByRole("link", { name: /email/ })).toHaveAttribute(
+        expect(screen.getByRole("link", { name: "Send An Email" })).toHaveAttribute(
             "href",
             "mailto:drjulierosoff@gmail.com"
         );
