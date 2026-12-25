@@ -6,24 +6,32 @@ import Header from "./Header";
 import Hero from "./Hero";
 import Questions from "./Questions";
 import Specialties from "./Specialties";
+import TopicPage from "./TopicPage";
 import Training from "./Training";
+import type { Topic } from "../topics";
 
-const App = () => (
+const App = ({ topic }: { topic?: Topic }) => (
     <>
-        <a className="skip" href="#about">
+        <a className="skip" href="#main">
             Skip to content
         </a>
         <Header />
-        <main>
+        <main id="main">
             <Backdrop />
-            <Hero />
-            <About />
-            <Specialties />
-            <Fees />
-            <Training />
-            <Questions />
+            {topic ? <TopicPage topic={topic} /> : <Home />}
         </main>
         <Contact />
+    </>
+);
+
+const Home = () => (
+    <>
+        <Hero />
+        <About />
+        <Specialties />
+        <Fees />
+        <Training />
+        <Questions />
     </>
 );
 
