@@ -28,14 +28,14 @@ const Training = () => (
         </ul>
         <h3>Professional Training</h3>
         <ul className="rows">
-            {CLINICAL_TRAINING.map(({ role, icon, place }) => (
-                <Row key={place} mark={<Icon name={icon} />} title={role} details={[place]} />
+            {CLINICAL_TRAINING.map(({ role, place }) => (
+                <Row key={place} title={role} details={[place]} />
             ))}
         </ul>
         <h3>Affiliations</h3>
         <ul className="rows">
-            {AFFILIATIONS.map(({ name, icon, detail }) => (
-                <Row key={name} mark={<Icon name={icon} />} title={name} details={[detail]} />
+            {AFFILIATIONS.map(({ name, detail }) => (
+                <Row key={name} title={name} details={[detail]} />
             ))}
         </ul>
     </Section>

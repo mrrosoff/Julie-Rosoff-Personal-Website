@@ -100,30 +100,26 @@ export const DEGREES = [
     }
 ];
 
-export const CLINICAL_TRAINING: { role: string; icon: IconName; place: string }[] = [
+export const CLINICAL_TRAINING: { role: string; place: string }[] = [
     {
         role: "Postdoctoral internships",
-        icon: "hospital",
         place: "Changes Chemical Dependency Intensive Outpatient Program, Sharp Mesa Vista Behavioral Health Center, San Diego. Approved by the American Psychological Association."
     },
-    { role: "Internship", icon: "institute", place: "Alvarado Parkway Institute, La Mesa" },
+    { role: "Internship", place: "Alvarado Parkway Institute, La Mesa" },
     {
         role: "Internship",
-        icon: "child",
         place: "Child Sexual Abuse Treatment Center at Child Protective Services, San Diego"
     },
     {
         role: "Practicum",
-        icon: "home",
         place: "Vista San Diego Center, Residential Treatment Center for Adolescents, San Diego"
     }
 ];
 
-export const AFFILIATIONS: { name: string; icon: IconName; detail?: string }[] = [
-    { name: "San Diego Psychological Association", icon: "group" },
+export const AFFILIATIONS: { name: string; detail?: string }[] = [
+    { name: "San Diego Psychological Association" },
     {
         name: "Adopt a Family Foundation, Committee Member",
-        icon: "heart",
         detail: "Fundraising and consultation for emotional, mental, and physical therapeutic services for victims of terror in Israel."
     }
 ];
