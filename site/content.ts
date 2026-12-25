@@ -54,16 +54,17 @@ export const FEES = [
 
 export const PAYMENT = "Venmo, Zelle, or credit card";
 
+/** Oxford is a UnitedHealthcare company and uses its logo. */
 export const INSURANCE = [
-    "Aetna",
-    "Anthem Blue Cross California",
-    "Blue Cross Blue Shield of Massachusetts",
-    "Blue Shield of California",
-    "Carelon Behavioral Health",
-    "Cigna",
-    "Oscar Health",
-    "Oxford",
-    "United Healthcare"
+    { name: "Aetna", logo: "aetna" },
+    { name: "Anthem Blue Cross California", logo: "anthem" },
+    { name: "Blue Cross Blue Shield of Massachusetts", logo: "blue-cross-massachusetts" },
+    { name: "Blue Shield of California", logo: "blue-shield-california" },
+    { name: "Carelon Behavioral Health", logo: "carelon" },
+    { name: "Cigna", logo: "cigna" },
+    { name: "Oscar Health", logo: "oscar" },
+    { name: "Oxford", logo: "united-healthcare" },
+    { name: "United Healthcare", logo: "united-healthcare" }
 ];
 
 export const LICENSE = {
@@ -72,23 +73,27 @@ export const LICENSE = {
     since: 1998
 };
 
+/** The California School of Professional Psychology is now part of Alliant. */
 export const DEGREES = [
     {
         degree: "Doctor of Philosophy in Clinical Psychology",
         detail: "Emphasis in Child and Family. Approved by the American Psychological Association.",
         school: "California School of Professional Psychology, San Diego",
+        logo: "alliant",
         year: 1995
     },
     {
         degree: "Master of Arts in Psychology",
         detail: "Approved by the American Psychological Association.",
         school: "California School of Professional Psychology, San Diego",
+        logo: "alliant",
         year: 1991
     },
     {
         degree: "Bachelor of Arts in Psychology and Political Science",
         detail: undefined,
         school: "University of Southern California",
+        logo: "usc",
         year: 1988
     }
 ];

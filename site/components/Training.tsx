@@ -10,11 +10,17 @@ const Training = () => (
         </p>
         <h3>Education</h3>
         <ul className="rows">
-            {DEGREES.map(({ degree, school, detail, year }) => (
-                <Row key={degree} title={degree} details={[school, detail]} year={year} />
+            {DEGREES.map(({ degree, school, detail, logo, year }) => (
+                <Row
+                    key={degree}
+                    title={degree}
+                    details={[school, detail]}
+                    logo={logo}
+                    year={year}
+                />
             ))}
         </ul>
-        <h3>Professional training</h3>
+        <h3>Professional Training</h3>
         <ul className="rows">
             {CLINICAL_TRAINING.map(({ role, place }) => (
                 <Row key={place} title={role} details={[place]} />

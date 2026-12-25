@@ -1,8 +1,9 @@
 import { FEES, INSURANCE, PAYMENT, formatPrice } from "../content";
+import Logo from "./Logo";
 import Section from "./Section";
 
 const Fees = () => (
-    <Section id="fees" title="Fees and insurance">
+    <Section id="fees" title="Fees and Insurance">
         <dl className="rows">
             {FEES.map(({ name, detail, price }) => (
                 <div key={name}>
@@ -15,10 +16,13 @@ const Fees = () => (
             ))}
         </dl>
         <p>I accept {PAYMENT}. If cost is a concern, please inquire for a reduced fee.</p>
-        <h3>Insurance I accept</h3>
+        <h3>Insurance I Accept</h3>
         <ul className="insurance">
-            {INSURANCE.map((plan) => (
-                <li key={plan}>{plan}</li>
+            {INSURANCE.map(({ name, logo }) => (
+                <li key={name}>
+                    <Logo name={logo} />
+                    {name}
+                </li>
             ))}
         </ul>
         <p>
