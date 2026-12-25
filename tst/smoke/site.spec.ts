@@ -17,8 +17,11 @@ test("opens on Julie, with her face clear of the text", async ({ page }) => {
     }
 });
 
-test("visits every section from the menu", async ({ page }) => {
+test("lands on every section from the menu, with its heading in the same place", async ({
+    page
+}) => {
     const menu = page.getByRole("navigation");
+    const landings: number[] = [];
 
     for (const name of ["About", "Specialties", "Fees", "Training", "Contact"]) {
         await page.evaluate(() => {
@@ -28,8 +31,12 @@ test("visits every section from the menu", async ({ page }) => {
 
         const heading = page.getByRole("heading", { level: 2, name });
         await expect(heading).toBeInViewport({ ratio: 1 });
-        expect(overlaps(await heading.boundingBox(), await menu.boundingBox())).toBe(false);
+        const box = await heading.boundingBox();
+        expect(overlaps(box, await menu.boundingBox())).toBe(false);
+        landings.push(box?.y ?? 0);
     }
+
+    expect(Math.max(...landings) - Math.min(...landings)).toBeLessThan(3);
 });
 
 test("keeps Julie's photo behind the page to the end", async ({ page }) => {

@@ -21,7 +21,7 @@ const Training = () => (
             ))}
         </ul>
         <h3>Professional training</h3>
-        <ul className="records">
+        <ul className="records places">
             {CLINICAL_TRAINING.map(({ role, place }) => (
                 <li key={place}>
                     <strong>{role}</strong>
@@ -30,7 +30,7 @@ const Training = () => (
             ))}
         </ul>
         <h3>Affiliations</h3>
-        <ul className="records">
+        <ul className="records places">
             {AFFILIATIONS.map(({ name, detail }) => (
                 <li key={name}>
                     <strong>{name}</strong>
