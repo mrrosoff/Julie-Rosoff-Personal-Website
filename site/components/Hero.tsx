@@ -21,6 +21,9 @@ const Hero = () => (
                 </a>
             </div>
         </div>
+        <a className="scroll-down" href="#about" aria-label="Scroll down">
+            <Icon name="down" />
+        </a>
     </section>
 );
 
