@@ -18,6 +18,20 @@ test("goes to a section from the navigation", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "Fees and insurance" })).toBeInViewport();
 });
 
+test("loads a full quality photo", async ({ page }) => {
+    await page.goto("/");
+    const photo = page.getByRole("img", { name: /Julie Rosoff/ });
+
+    // naturalWidth is scaled by srcset density, so measure the file itself.
+    const width = await photo.evaluate(async (img: HTMLImageElement) => {
+        const file = new Image();
+        file.src = img.currentSrc;
+        await file.decode();
+        return file.naturalWidth;
+    });
+    expect(width).toBeGreaterThanOrEqual(1491);
+});
+
 test("opens a question", async ({ page }) => {
     await page.goto("/");
     await page.getByText("How much does therapy cost?").click();
