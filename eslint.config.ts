@@ -6,7 +6,7 @@ import tseslint from "typescript-eslint";
 
 export default defineConfig(
     {
-        ignores: ["dist", "coverage", "node_modules", ".wrangler"]
+        ignores: ["dist", "coverage", "node_modules", "test-results", ".wrangler"]
     },
     eslint.configs.recommended,
     ...tseslint.configs.strictTypeChecked,
