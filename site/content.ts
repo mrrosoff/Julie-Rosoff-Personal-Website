@@ -60,13 +60,13 @@ export const PAYMENT = "Venmo, Zelle, or credit card";
 export const INSURANCE = [
     { name: "Aetna", logo: "aetna" },
     { name: "Anthem Blue Cross California", logo: "anthem" },
-    { name: "Blue Cross Blue Shield of Massachusetts", logo: "blue-cross-massachusetts" },
     { name: "Blue Shield of California", logo: "blue-shield-california" },
     { name: "Carelon Behavioral Health", logo: "carelon" },
     { name: "Cigna", logo: "cigna" },
     { name: "Oscar Health", logo: "oscar" },
     { name: "Oxford", logo: "united-healthcare" },
-    { name: "United Healthcare", logo: "united-healthcare" }
+    { name: "United Healthcare", logo: "united-healthcare" },
+    { name: "Blue Cross Blue Shield of Massachusetts", logo: "blue-cross-massachusetts" }
 ];
 
 export const LICENSE = {
@@ -100,26 +100,30 @@ export const DEGREES = [
     }
 ];
 
-export const CLINICAL_TRAINING = [
+export const CLINICAL_TRAINING: { role: string; icon: IconName; place: string }[] = [
     {
         role: "Postdoctoral internships",
+        icon: "hospital",
         place: "Changes Chemical Dependency Intensive Outpatient Program, Sharp Mesa Vista Behavioral Health Center, San Diego. Approved by the American Psychological Association."
     },
-    { role: "Internship", place: "Alvarado Parkway Institute, La Mesa" },
+    { role: "Internship", icon: "institute", place: "Alvarado Parkway Institute, La Mesa" },
     {
         role: "Internship",
+        icon: "child",
         place: "Child Sexual Abuse Treatment Center at Child Protective Services, San Diego"
     },
     {
         role: "Practicum",
+        icon: "home",
         place: "Vista San Diego Center, Residential Treatment Center for Adolescents, San Diego"
     }
 ];
 
-export const AFFILIATIONS = [
-    { name: "San Diego Psychological Association", detail: undefined },
+export const AFFILIATIONS: { name: string; icon: IconName; detail?: string }[] = [
+    { name: "San Diego Psychological Association", icon: "group" },
     {
         name: "Adopt a Family Foundation, Committee Member",
+        icon: "heart",
         detail: "Fundraising and consultation for emotional, mental, and physical therapeutic services for victims of terror in Israel."
     }
 ];

@@ -8,7 +8,8 @@ describe("Training", () => {
     it("should show the license", () => {
         render(<Training />);
 
-        expect(screen.getByText(/License PSY15894, first licensed 1998/)).toBeInTheDocument();
+        const row = screen.getByText(/License PSY15894/).closest("li");
+        expect(row).toHaveTextContent("First licensed 1998");
     });
 
     it("should show each degree with its school and year", () => {
@@ -24,8 +25,11 @@ describe("Training", () => {
     it("should show all clinical training and affiliations", () => {
         render(<Training />);
 
-        expect(screen.getAllByRole("listitem")).toHaveLength(
-            DEGREES.length + CLINICAL_TRAINING.length + AFFILIATIONS.length
-        );
+        for (const text of [
+            ...CLINICAL_TRAINING.map(({ place }) => place),
+            ...AFFILIATIONS.map(({ name }) => name)
+        ]) {
+            expect(screen.getByText(text)).toBeInTheDocument();
+        }
     });
 });

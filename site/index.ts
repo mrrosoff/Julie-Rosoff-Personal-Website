@@ -38,37 +38,3 @@ document.querySelectorAll("main section[id], footer[id]").forEach((section) => {
 new ResizeObserver(() => {
     moveHighlight(nav);
 }).observe(nav);
-
-/** Fades to the chosen section, rather than scrolling past everything in between. */
-nav.addEventListener("click", (event) => {
-    const link = (event.target as Element).closest("a");
-    const opensElsewhere = event.metaKey || event.ctrlKey || event.shiftKey;
-    // Keyboards report no clicks. The browser's own jump moves their focus to the section too.
-    const fromKeyboard = event.detail === 0;
-    const canFade =
-        "startViewTransition" in document &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!link || opensElsewhere || fromKeyboard || !canFade) {
-        return;
-    }
-
-    const section = document.querySelector(link.hash);
-    event.preventDefault();
-    document.startViewTransition(() => {
-        window.history.pushState(null, "", link.hash);
-        section?.scrollIntoView({ behavior: "instant" });
-        section?.animate(
-            [
-                { opacity: 0, translate: "0 20px" },
-                { opacity: 1, translate: "0 0" }
-            ],
-            // Waits for the old text to fade, so the two never overlap.
-            {
-                delay: 150,
-                duration: 450,
-                easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
-                fill: "backwards"
-            }
-        );
-    });
-});
