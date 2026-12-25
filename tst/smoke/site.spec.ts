@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 
 test("opens on Julie, with her face clear of the text", async ({ page }) => {
     const face = await findFace(page);
-    const opening = page.locator("#home").locator("h1, p, a");
+    const opening = page.locator("#home").locator("h1, p, a").filter({ visible: true });
 
     await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
     for (const text of await opening.all()) {
@@ -107,10 +107,19 @@ test("continues into the section when the menu is used from a keyboard", async (
     ).toBeFocused();
 });
 
-test("scrolls down from the arrow on the opening screen", async ({ page }) => {
-    await page.getByRole("link", { name: "Scroll down" }).click();
+test("scrolls down from the arrow, which then stays away", async ({ page }) => {
+    test.skip(!hasMenu(page), "Phones have no arrow");
+    const arrow = page.getByRole("link", { name: "Scroll down" });
 
+    await arrow.click();
     await expect(page.getByRole("heading", { level: 2, name: "About" })).toBeInViewport();
+    await expect(arrow).toBeHidden();
+
+    await page.evaluate(() => {
+        window.scrollTo(0, 0);
+    });
+    await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
+    await expect(arrow).toBeHidden();
 });
 
 test("moves the highlight while scrolling", async ({ page }) => {
