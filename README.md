@@ -23,6 +23,6 @@ Pushing to `master` deploys. Cloudflare Pages builds and serves the site, and Gi
 
 ## How It Works
 
-**To change any text, fee or insurance plan**, edit `site/content.ts`. The page, the structured data for search engines and `llms.txt` for AI assistants are all generated from it. The specialty pages, titles and descriptions are in `site/topics.ts`: add an entry there and the page, its links and the sitemap follow.
+**To change any text, fee or insurance plan**, edit `site/content.ts`. The page, the structured data for search engines and `llms.txt` for AI assistants are all generated from it. The title and link preview text are in `index.html`.
 
 **The page** is written in React and rendered to plain HTML at build time. No JavaScript is sent to the browser, so it loads quickly and crawlers can read all of it.

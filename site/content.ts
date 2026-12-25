@@ -21,7 +21,7 @@ export const ABOUT = [
 ];
 
 export const INTERESTS =
-    "Gardening, hiking, traveling the world, learning about and enjoying different cultures, cooking and baking, and beach days with my labrador retriever, Link.";
+    "Gardening, hiking, traveling the world, learning about and enjoying different cultures, cooking and baking, beach days with my labrador retriever, Link.";
 
 export const SPECIALTIES = [
     "Depression and anxiety",
@@ -37,7 +37,7 @@ export const SPECIALTIES = [
 ];
 
 export const APPROACH =
-    "I take an active and involved approach to therapy, including the use of Cognitive Behavioral Therapy, Internal Family Systems, mindfulness-based stress reduction techniques, and recovery principles including 12-Step programs. Be it through lived experiences or extensive clinical training, I am here to connect and support health and wellbeing.";
+    "Dr. Rosoff utilizes an active and involved approach to therapy including the use of: Cognitive Behavioral Therapy, Internal Family Systems, mindfulness based stress reduction techniques, and recovery principles including 12-Step programs. Be it through lived experiences or extensive clinical training, I am here to connect and support health and wellbeing.";
 
 export const METHODS = [
     "Cognitive Behavioral Therapy",
@@ -114,33 +114,6 @@ export const AFFILIATIONS = [
     {
         name: "Adopt a Family Foundation, Committee Member",
         detail: "Fundraising and consultation for emotional, mental, and physical therapeutic services for victims of terror in Israel."
-    }
-];
-
-export const QUESTIONS = [
-    {
-        question: "Who does Dr. Rosoff work with?",
-        answer: "Dr. Rosoff sees preteens, teens, and adults for individual therapy, and specializes in adolescents and young adults."
-    },
-    {
-        question: "Does Dr. Rosoff offer telehealth?",
-        answer: "Yes. Sessions are provided by telehealth. Dr. Rosoff is based in San Diego and licensed by the California Board of Psychology."
-    },
-    {
-        question: "How much does therapy cost?",
-        answer: `The first individual session is $250 and each session after that is $200. Sessions are 50 minutes. Dr. Rosoff accepts ${PAYMENT}. If cost is a concern, please ask about a reduced fee.`
-    },
-    {
-        question: "Which insurance plans does Dr. Rosoff accept?",
-        answer: `Dr. Rosoff accepts ${INSURANCE.slice(0, -1).join(", ")} and ${INSURANCE.at(-1) ?? ""}.`
-    },
-    {
-        question: "What if my insurance is out of network?",
-        answer: "Dr. Rosoff can provide a superbill for you to submit to your insurance for reimbursement of out-of-network psychotherapy."
-    },
-    {
-        question: "How do I get started?",
-        answer: `Call ${PRACTICE.phone} or email ${PRACTICE.email} to schedule a complimentary 15 minute consultation and find out whether you are a good fit.`
     }
 ];
 

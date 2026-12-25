@@ -4,13 +4,10 @@ import Contact from "./Contact";
 import Fees from "./Fees";
 import Header from "./Header";
 import Hero from "./Hero";
-import Questions from "./Questions";
 import Specialties from "./Specialties";
-import TopicPage from "./TopicPage";
 import Training from "./Training";
-import type { Topic } from "../topics";
 
-const App = ({ topic }: { topic?: Topic }) => (
+const App = () => (
     <>
         <a className="skip" href="#main">
             Skip to content
@@ -18,20 +15,13 @@ const App = ({ topic }: { topic?: Topic }) => (
         <Header />
         <main id="main">
             <Backdrop />
-            {topic ? <TopicPage topic={topic} /> : <Home />}
+            <Hero />
+            <About />
+            <Specialties />
+            <Fees />
+            <Training />
         </main>
         <Contact />
-    </>
-);
-
-const Home = () => (
-    <>
-        <Hero />
-        <About />
-        <Specialties />
-        <Fees />
-        <Training />
-        <Questions />
     </>
 );
 
