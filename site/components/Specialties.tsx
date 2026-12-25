@@ -4,7 +4,7 @@ import Section from "./Section";
 
 const Specialties = () => (
     <Section id="specialties" title="Specialties">
-        <ul className="grid panel">
+        <ul className="grid">
             {SPECIALTIES.map(({ name, icon }) => (
                 <li key={name}>
                     <Icon name={icon} />
