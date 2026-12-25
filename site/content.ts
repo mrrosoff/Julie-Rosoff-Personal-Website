@@ -1,5 +1,7 @@
 /** Every fact on the site lives here. The page, the structured data and llms.txt all read from it. */
 
+import type { IconName } from "./components/Icon";
+
 export const SITE_URL = "https://julierosoff.com";
 
 export const PRACTICE = {
@@ -23,17 +25,17 @@ export const ABOUT = [
 export const INTERESTS =
     "Gardening, hiking, traveling the world, learning about and enjoying different cultures, cooking and baking, beach days with my labrador retriever, Link.";
 
-export const SPECIALTIES = [
-    "Depression and anxiety",
-    "Grief and loss",
-    "Post-traumatic stress disorder",
-    "Trauma-based processing",
-    "Substance abuse and addiction",
-    "Relationship issues",
-    "Stress management",
-    "Developmental transitions throughout the lifespan",
-    "Adjustment to college and adulthood",
-    "Maximizing achievement and success"
+export const SPECIALTIES: { name: string; icon: IconName }[] = [
+    { name: "Depression and anxiety", icon: "cloud" },
+    { name: "Grief and loss", icon: "heart" },
+    { name: "Post-traumatic stress disorder", icon: "shield" },
+    { name: "Trauma-based processing", icon: "healing" },
+    { name: "Substance abuse and addiction", icon: "brokenLink" },
+    { name: "Relationship issues", icon: "people" },
+    { name: "Stress management", icon: "calm" },
+    { name: "Developmental transitions throughout the lifespan", icon: "route" },
+    { name: "Adjustment to college and adulthood", icon: "college" },
+    { name: "Maximizing achievement and success", icon: "growth" }
 ];
 
 export const APPROACH =

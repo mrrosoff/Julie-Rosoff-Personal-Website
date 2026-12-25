@@ -9,7 +9,7 @@ describe("Specialties", () => {
         render(<Specialties />);
 
         expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual(
-            SPECIALTIES
+            SPECIALTIES.map(({ name }) => name)
         );
     });
 

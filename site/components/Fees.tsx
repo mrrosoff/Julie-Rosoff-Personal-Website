@@ -4,7 +4,7 @@ import Section from "./Section";
 
 const Fees = () => (
     <Section id="fees" title="Fees and Insurance">
-        <dl className="rows">
+        <dl className="rows panel">
             {FEES.map(({ name, detail, price }) => (
                 <div key={name}>
                     <dt>
@@ -17,7 +17,7 @@ const Fees = () => (
         </dl>
         <p>I accept {PAYMENT}. If cost is a concern, please inquire for a reduced fee.</p>
         <h3>Insurance I Accept</h3>
-        <ul className="insurance">
+        <ul className="grid panel">
             {INSURANCE.map(({ name, logo }) => (
                 <li key={name}>
                     <Logo name={logo} />
