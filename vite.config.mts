@@ -37,5 +37,12 @@ function prerender(): Plugin {
 export default defineConfig({
     plugins: [prerender()],
     server: { port: 3000, strictPort: true, open: true },
-    test: { include: ["tst/site/**/*.test.ts"] }
+    test: {
+        include: ["tst/site/**/*.test.ts"],
+        coverage: {
+            provider: "v8",
+            include: ["site/**/*.{ts,tsx}"],
+            thresholds: { statements: 100, branches: 100, functions: 100, lines: 100 }
+        }
+    }
 });
