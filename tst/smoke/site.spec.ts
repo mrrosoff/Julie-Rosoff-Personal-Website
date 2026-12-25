@@ -71,16 +71,23 @@ test("fits everything on the screen", async ({ page }) => {
     expect(cutOff).toEqual([]);
 });
 
-test("fades to a section from the menu and highlights it", async ({ page }) => {
+test("scrolls down the page to the section chosen from the menu", async ({ page }) => {
     test.skip(!hasMenu(page), "Phones have no menu");
     await page.emulateMedia({ reducedMotion: "no-preference" });
     const training = page.getByRole("navigation").getByRole("link", { name: "Training" });
+    const top = await page
+        .locator("#training")
+        .evaluate((section) => section.getBoundingClientRect().top);
 
     await training.click();
 
+    // Passes through the middle of the page on the way, rather than jumping.
+    await page.waitForFunction((end) => scrollY > 0 && scrollY < end - 100, top, {
+        polling: "raf"
+    });
     await expect(page).toHaveURL("/#training");
-    await expect(training).toHaveAttribute("aria-current", "true");
     await expect(page.getByRole("heading", { level: 2, name: "Training" })).toBeInViewport();
+    await expect(training).toHaveAttribute("aria-current", "true");
 });
 
 test("continues into the section when the menu is used from a keyboard", async ({

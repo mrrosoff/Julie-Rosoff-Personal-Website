@@ -1,15 +1,13 @@
-import Logo from "./Logo";
+import type { ReactNode } from "react";
 
-type RowProps = { title: string; details: (string | undefined)[]; logo?: string; year?: number };
+type RowProps = { mark: ReactNode; title: string; details: (string | undefined)[]; year?: number };
 
-const Row = ({ title, details, logo, year }: RowProps) => (
+const Row = ({ mark, title, details, year }: RowProps) => (
     <li>
-        {logo && <Logo name={logo} />}
-        <div>
-            <strong>{title}</strong>
-            {details.map((detail) => detail && <span key={detail}>{detail}</span>)}
-        </div>
+        {mark}
+        <strong>{title}</strong>
         {year && <time>{year}</time>}
+        {details.map((detail) => detail && <span key={detail}>{detail}</span>)}
     </li>
 );
 
