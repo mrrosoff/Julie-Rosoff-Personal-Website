@@ -5,7 +5,7 @@ const Backdrop = () => (
             <source
                 media="(max-aspect-ratio: 1/1), (max-width: 560px)"
                 type="image/webp"
-                srcSet="/images/portrait-1491.webp"
+                srcSet="/images/portrait-1500.webp"
             />
             <img
                 src="/images/hero-1920.webp"
@@ -14,7 +14,7 @@ const Backdrop = () => (
                 width={3263}
                 height={1824}
                 fetchPriority="high"
-                alt="Dr. Julie Rosoff smiling in a garden, wearing a pale blue blazer"
+                alt="Dr. Julie Rosoff smiling, surrounded by greenery"
             />
         </picture>
     </div>

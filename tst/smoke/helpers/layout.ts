@@ -5,7 +5,7 @@ type Box = { x: number; y: number; width: number; height: number };
 /** Where Julie's face is in each photo, as fractions of the photo's size. */
 const FACES = {
     hero: { x: 0.65, y: 0.25, width: 0.12, height: 0.27 },
-    portrait: { x: 0.4, y: 0.24, width: 0.19, height: 0.23 }
+    portrait: { x: 0.43, y: 0.25, width: 0.14, height: 0.16 }
 };
 
 /** Finds Julie's face on screen, allowing for how the photo is cropped to fill it. */
