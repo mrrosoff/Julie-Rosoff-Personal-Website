@@ -1,5 +1,6 @@
 import { PRACTICE } from "../content";
 import Icon from "./Icon";
+import Seal from "./Seal";
 
 const Contact = () => (
     <footer className="section" id="contact">
@@ -20,14 +21,11 @@ const Contact = () => (
             </a>
         </div>
         <div className="actions">
-            <a className="button" href={PRACTICE.psychologyToday} target="_blank" rel="me noopener">
-                <Icon name="psychologyToday" />
-                Psychology Today
-            </a>
             <a className="button" href={PRACTICE.linkedIn} target="_blank" rel="me noopener">
                 <Icon name="linkedIn" />
                 LinkedIn
             </a>
+            <Seal />
         </div>
     </footer>
 );

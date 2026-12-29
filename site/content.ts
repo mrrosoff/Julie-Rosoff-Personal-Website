@@ -56,17 +56,13 @@ export const FEES = [
 
 export const PAYMENT = "Venmo, Zelle, or credit card";
 
-/** Oxford is a UnitedHealthcare company and uses its logo. */
 export const INSURANCE = [
     { name: "Aetna", logo: "aetna" },
     { name: "Anthem Blue Cross California", logo: "anthem" },
     { name: "Blue Shield of California", logo: "blue-shield-california" },
     { name: "Carelon Behavioral Health", logo: "carelon" },
     { name: "Cigna", logo: "cigna" },
-    { name: "Oscar Health", logo: "oscar" },
-    { name: "Oxford", logo: "united-healthcare" },
-    { name: "United Healthcare", logo: "united-healthcare" },
-    { name: "Blue Cross Blue Shield of Massachusetts", logo: "blue-cross-massachusetts" }
+    { name: "United Healthcare/Optum", logo: "united-healthcare" }
 ];
 
 export const LICENSE = {

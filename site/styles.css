@@ -342,7 +342,7 @@ p + h3 {
     align-items: flex-start;
 }
 
-/* A last item with no partner gets the whole row, which suits the longest plan name. */
+/* A last item with no partner gets the whole row. */
 .grid li:last-child:nth-child(odd) {
     grid-column: 1 / -1;
 }
@@ -466,6 +466,11 @@ p + h3 {
 
 .links a:hover {
     color: var(--blazer);
+}
+
+/* Psychology Today's script draws the seal and sizes it. Without the script there is nothing to show. */
+.sx-verified-seal:not([style]) {
+    display: none;
 }
 
 /* Below this width the menu would touch the text beside it, so it moves to the middle of the top.
